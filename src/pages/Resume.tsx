@@ -117,7 +117,7 @@ export default function Resume() {
           <>
             一份简历，
             <br />
-            把做过的事<span className="mark">讲清楚。</span>
+            把做过的事<span className="mark">讲清楚</span>。
           </>
         }
         lead={

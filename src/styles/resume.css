@@ -1,24 +1,23 @@
 .resume {
-  padding-top: 26px;
+  padding-top: 24px;
 }
 
 .resume__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .sheet {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 44px 48px 36px;
-  border: 1px solid var(--line);
-  background:
-    linear-gradient(180deg, rgba(236, 238, 233, 0.02), transparent 30%),
-    var(--panel);
-  color: var(--ink-soft);
+  padding: 44px 50px 34px;
+  border: 1px solid var(--line-2);
+  background: #fffdf6;
+  box-shadow: 0 26px 60px -46px rgba(23, 22, 15, 0.55);
+  color: var(--ink-2);
 }
 
 .sheet__head {
@@ -26,48 +25,48 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 40px;
-  padding-bottom: 26px;
-  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .sheet__eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  letter-spacing: 0.2em;
-  color: var(--accent);
+  letter-spacing: 0.18em;
+  color: var(--red);
 }
 
 .sheet__intro h2 {
   margin: 0;
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
   color: var(--ink);
 }
 
 .sheet__role {
   margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--ink-soft);
+  font-size: 13.5px;
+  color: var(--ink-2);
 }
 
 .sheet__meta {
   margin: 6px 0 0;
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--faint);
 }
 
 .sheet__contact {
   list-style: none;
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   text-align: right;
 }
 
@@ -76,7 +75,7 @@
   margin-bottom: 2px;
   font-family: var(--font-mono);
   font-size: 7.5px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--faint);
 }
 
@@ -85,41 +84,51 @@
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 400;
-  color: var(--ink-soft);
+  color: var(--ink-2);
   border-bottom: 1px solid var(--line-2);
 }
 
 .sheet__contact a:hover {
-  color: var(--accent);
-  border-color: var(--accent-line);
+  color: var(--red);
+  border-color: var(--red);
 }
 
 .sheet__section {
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .sheet__title {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 14px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line-2);
+  margin-bottom: 13px;
 }
 
 .sheet__title h3 {
   margin: 0;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 
+.sheet__title h3::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: var(--red);
+  vertical-align: 2px;
+}
+
 .sheet__title em {
   font-style: normal;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.18em;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--faint);
 }
 
@@ -144,12 +153,11 @@
 .sheet__edu time {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.04em;
   color: var(--faint);
 }
 
 .sheet__desc {
-  margin: 10px 0 0;
+  margin: 9px 0 0;
   font-size: 12px;
   line-height: 1.8;
   color: var(--muted);
@@ -163,10 +171,10 @@
 
 .sheet__strengths li {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 100px minmax(0, 1fr);
   gap: 14px;
   padding: 8px 0;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line-2);
 }
 
 .sheet__strengths li:last-child {
@@ -176,8 +184,8 @@
 .sheet__strengths strong {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--accent);
+  letter-spacing: 0.03em;
+  color: var(--red-deep);
   padding-top: 1px;
 }
 
@@ -189,7 +197,7 @@
 }
 
 .sheet__project {
-  padding: 18px 0 6px;
+  padding: 16px 0 6px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -207,7 +215,7 @@
 .sheet__project-head h4 {
   margin: 0;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -215,7 +223,7 @@
   margin: 4px 0 0;
   font-family: var(--font-mono);
   font-size: 8px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--faint);
 }
 
@@ -223,13 +231,12 @@
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  letter-spacing: 0.04em;
   color: var(--faint);
   padding-top: 2px;
 }
 
 .sheet__stack {
-  margin: 12px 0 0;
+  margin: 11px 0 0;
   font-family: var(--font-mono);
   font-size: 9px;
   line-height: 1.7;
@@ -240,15 +247,15 @@
   display: inline-block;
   margin-right: 8px;
   padding: 0 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-2);
   color: var(--faint);
 }
 
 .sheet__summary {
-  margin: 10px 0 6px;
+  margin: 9px 0 6px;
   font-size: 12px;
   line-height: 1.8;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
 .sheet__points {
@@ -261,13 +268,13 @@
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr);
   gap: 10px;
-  padding: 7px 0;
+  padding: 6px 0;
 }
 
 .sheet__point-index {
   font-family: var(--font-mono);
   font-size: 8.5px;
-  color: var(--faint);
+  color: var(--red);
   padding-top: 3px;
 }
 
@@ -275,8 +282,8 @@
   display: inline-block;
   margin-bottom: 3px;
   font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
+  font-weight: 650;
+  color: var(--ink);
 }
 
 .sheet__points p {
@@ -291,39 +298,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-top: 26px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line-2);
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 0.06em;
   color: var(--faint);
 }
 
 .sheet__foot a {
-  color: var(--accent);
+  color: var(--red);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .sheet {
-    padding: 32px 28px 26px;
+    padding: 30px 26px 26px;
   }
 
   .sheet__head {
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
 
   .sheet__contact {
     text-align: left;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 10px 28px;
+    gap: 10px 26px;
   }
 
   .sheet__strengths li {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 3px;
   }
 
   .sheet__project-head {
@@ -332,18 +338,18 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 620px) {
   .sheet {
-    padding: 24px 18px 22px;
+    padding: 22px 18px 20px;
   }
 
   .sheet__intro h2 {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .sheet__edu {
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
 
   .sheet__edu span {
@@ -354,7 +360,7 @@
   .sheet__foot {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 7px;
   }
 }
 
@@ -374,28 +380,14 @@
     display: none !important;
   }
 
-  .rail,
-  .topbar,
-  .sheet,
-  .footer,
-  .skip-link,
-  .page-head,
-  .phead,
-  .resume__actions {
-    box-shadow: none !important;
-  }
-
-  .rail,
-  .topbar,
+  .masthead,
   .footer,
   .skip-link,
   .phead,
-  .resume__actions {
+  .resume__actions,
+  .quote-fab,
+  .quote-card {
     display: none !important;
-  }
-
-  .shell {
-    margin: 0 !important;
   }
 
   .page {
@@ -409,11 +401,11 @@
   }
 
   .sheet {
-    display: block !important;
     max-width: none !important;
     padding: 0 !important;
     border: 0 !important;
     background: #fff !important;
+    box-shadow: none !important;
     color: #1a1a1a !important;
   }
 
@@ -421,14 +413,14 @@
   .sheet__title h3,
   .sheet__edu strong,
   .sheet__project-head h4,
-  .sheet__points strong {
+  .sheet__points strong,
+  .sheet__summary {
     color: #111 !important;
   }
 
   .sheet__role,
   .sheet__meta,
   .sheet__desc,
-  .sheet__summary,
   .sheet__stack,
   .sheet__strengths p,
   .sheet__points p,
@@ -440,6 +432,7 @@
 
   .sheet__eyebrow,
   .sheet__strengths strong,
+  .sheet__point-index,
   .sheet__foot a {
     color: #111 !important;
   }
@@ -451,10 +444,9 @@
 
   .sheet__head,
   .sheet__title,
-  .sheet__section,
+  .sheet__strengths li,
   .sheet__project,
   .sheet__foot,
-  .sheet__strengths li,
   .sheet__stack span {
     border-color: #ccc !important;
   }
@@ -463,13 +455,12 @@
   .sheet__contact span,
   .sheet__project-head p,
   .sheet__project-head>span,
-  .sheet__point-index,
   .sheet__foot {
     color: #666 !important;
   }
 
-  .sheet__foot {
-    border-top: 1px solid #ccc !important;
+  .sheet__title h3::before {
+    background: #111 !important;
   }
 
   .sheet__project,
@@ -478,31 +469,30 @@
   }
 
   .sheet__head {
-    padding-bottom: 18px;
+    padding-bottom: 16px;
   }
 
   .sheet__section {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   .sheet__title {
-    padding-bottom: 6px;
-    margin-bottom: 10px;
+    padding-bottom: 5px;
+    margin-bottom: 9px;
   }
 
   .sheet__project {
-    padding: 12px 0 4px;
+    padding: 10px 0 4px;
   }
 
   .sheet__points li {
-    padding: 5px 0;
+    padding: 4px 0;
   }
 
   .sheet__points p,
-  .sheet__strengths p,
-  .sheet__summary {
-    font-size: 10.8px;
-    line-height: 1.66;
+  .sheet__strengths p {
+    font-size: 10.6px;
+    line-height: 1.62;
   }
 
   .sheet__project-head h4 {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
-import { formatDate, formatDateCN, getPost, getPosts } from '../lib/posts'
+import { formatDateCN, getPost, getPosts } from '../lib/posts'
 import { usePageMeta } from '../lib/usePageMeta'
 import NotFound from './NotFound'
 
@@ -82,9 +82,9 @@ export default function PostPage() {
             <i />
             <span>{post.readingMinutes} MIN READ</span>
             <i />
-            <span>ENTRY {String(index + 1).padStart(2, '0')} / {String(posts.length).padStart(2, '0')}</span>
-            <i />
-            <span>{formatDate(post.date)}</span>
+            <span>
+              ENTRY {String(index + 1).padStart(2, '0')} / {String(posts.length).padStart(2, '0')}
+            </span>
           </div>
         </header>
 

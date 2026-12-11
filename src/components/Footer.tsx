@@ -5,12 +5,8 @@ import { ArrowUpRight } from './Icons'
 
 const FOOTER_LINES: Record<string, { zh: string; en: string }> = {
   '/': { zh: '保持好奇，', en: 'take it easy.' },
-  '/writing': { zh: '把话写下来，', en: 'words will stay.' },
-  '/moments': { zh: '今天也辛苦了，', en: 'rest a little.' },
-  '/projects': { zh: '做点喜欢的事，', en: 'build with heart.' },
   '/interview': { zh: '别急，慢慢来，', en: 'trust yourself.' },
-  '/lab': { zh: '玩一会儿吧，', en: 'play is progress.' },
-  '/quotes': { zh: '神说要有光，', en: 'let there be quote.' },
+  '/writing': { zh: '把话写下来，', en: 'words will stay.' },
   '/about': { zh: '很高兴认识你，', en: 'nice to meet you.' },
   '/resume': { zh: '一步一步来，', en: 'one step at a time.' },
 }
@@ -47,17 +43,13 @@ export default function Footer() {
               <br />
               那它们就有了意义。
             </p>
-            {site.email ? (
-              <a className="btn btn--small" href={`mailto:${site.email}`}>
-                写封邮件
-                <ArrowUpRight size={13} />
-              </a>
-            ) : (
-              <Link className="btn btn--small" to="/about">
-                更多关于我
-                <ArrowUpRight size={13} />
-              </Link>
-            )}
+            <a className="btn btn--small" href={`mailto:${site.email}`}>
+              写封邮件
+              <ArrowUpRight size={13} />
+            </a>
+            <Link className="text-link" to="/interview">
+              回去继续刷题
+            </Link>
           </div>
         </div>
 

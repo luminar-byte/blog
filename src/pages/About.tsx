@@ -34,7 +34,7 @@ const principles = [
 const nowItems = [
   { index: '01', title: '正在学习', text: 'LangChain4j 与 Agent 的工程化落地。' },
   { index: '02', title: '正在整理', text: 'MySQL 与 Redis 的知识地图，把实践重新串成体系。' },
-  { index: '03', title: '正在打磨', text: '这个博客的排版、动效与交互细节。' },
+  { index: '03', title: '正在打磨', text: '这个博客的排版、配色与交互细节。' },
 ]
 
 export default function About() {
@@ -46,9 +46,9 @@ export default function About() {
   return (
     <>
       <PageHead
-        index="08"
+        index="04"
         label="ABOUT"
-        stamp="DOSSIER / ELIO LI"
+        stamp="FIELD NOTES / ELIO LI"
         title={
           <>
             把复杂留给系统，
@@ -71,37 +71,33 @@ export default function About() {
       />
 
       <section className="about">
-        <div className="about__profile">
-          <Reveal>
-            <aside className="about__card frame" aria-label="个人档案">
-              <div className="about__card-bar">
-                <span>PROFILE.DAT</span>
-                <span>REV 06</span>
-              </div>
-              <dl className="about__schema">
-                {facts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt>{fact.en}</dt>
-                    <dd>
-                      {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
-                    </dd>
-                  </div>
-                ))}
-                <div>
-                  <dt>GRADE</dt>
-                  <dd>{site.grade} / 2029 届</dd>
+        <div className="about__top">
+          <aside className="about__facts">
+            <p className="label">
+              <span className="label__dot" />
+              PROFILE
+            </p>
+            <dl>
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.en}</dt>
+                  <dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</dd>
                 </div>
-                <div>
-                  <dt>PERIOD</dt>
-                  <dd>{site.period}</dd>
-                </div>
-              </dl>
-              <div className="about__card-foot">
-                <span>STATUS · OPEN TO INTERNSHIP</span>
-                <span className="dot" />
+              ))}
+              <div>
+                <dt>GRADE</dt>
+                <dd>{site.grade} / 2029 届</dd>
               </div>
-            </aside>
-          </Reveal>
+              <div>
+                <dt>PERIOD</dt>
+                <dd>{site.period}</dd>
+              </div>
+            </dl>
+            <p className="about__status">
+              <span className="dot" />
+              OPEN TO INTERNSHIP
+            </p>
+          </aside>
 
           <div className="about__copy">
             <Reveal>
@@ -119,12 +115,13 @@ export default function About() {
             <Reveal delay={130}>
               <p>
                 写博客对我来说不是输出焦虑，而是整理思路。把一件事讲清楚的过程，
-                往往能暴露自己还没想明白的地方。剩下的一点时间，会分给跑步和咖啡。
+                往往能暴露自己还没想明白的地方。面试题也是，背下来的答案不算答案，
+                能讲出为什么才算。
               </p>
             </Reveal>
             <Reveal delay={190}>
               <div className="about__actions">
-                <Link to="/resume" className="btn btn--primary">
+                <Link to="/resume" className="btn btn--red">
                   查看简历
                   <ArrowUpRight size={13} />
                 </Link>
@@ -140,14 +137,14 @@ export default function About() {
         <div className="about__grid">
           <Reveal>
             <section className="about__block">
-              <div className="about__block-head">
-                <p className="label">NOW / 最近</p>
-                <span className="about__line" />
-              </div>
+              <p className="label">
+                <span className="label__dot" />
+                NOW / 最近
+              </p>
               <div className="about__rows">
                 {nowItems.map((item) => (
                   <div className="about__row" key={item.index}>
-                    <span className="about__row-index">{item.index}</span>
+                    <span>{item.index}</span>
                     <div>
                       <h3>{item.title}</h3>
                       <p>{item.text}</p>
@@ -158,16 +155,13 @@ export default function About() {
             </section>
           </Reveal>
 
-          <Reveal delay={90}>
-            <section className="about__block">
-              <div className="about__block-head">
-                <p className="label">PRINCIPLES / 相信的事</p>
-                <span className="about__line" />
-              </div>
+          <Reveal delay={80}>
+            <section className="about__block about__block--red">
+              <p className="about__block-label">PRINCIPLES / 相信的事</p>
               <div className="about__rows">
                 {principles.map((item) => (
                   <div className="about__row" key={item.index}>
-                    <span className="about__row-index">{item.index}</span>
+                    <span>{item.index}</span>
                     <div>
                       <h3>{item.title}</h3>
                       <p>{item.text}</p>
@@ -179,98 +173,96 @@ export default function About() {
           </Reveal>
         </div>
 
-        <Reveal>
-          <section className="about__stack">
-            <div className="about__block-head">
-              <p className="label">STACK / 工具箱</p>
-              <span className="about__line" />
-            </div>
-            <div className="about__stack-grid">
-              {stackGroups.map((group) => (
-                <div className="about__stack-group" key={group.label}>
-                  <span>{group.label}</span>
-                  <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section className="about__resume" id="resume">
-            <div className="about__block-head">
-              <p className="label">RESUME / 一页简历</p>
-              <span className="about__line" />
-            </div>
-
-            <div className="about__resume-grid">
-              <div className="about__edu frame">
-                <span className="about__edu-tag">EDUCATION</span>
-                <h3>{site.school}</h3>
-                <p className="about__edu-meta">
-                  {site.major} · 本科 · {site.grade} / {site.location}
-                </p>
-                <p className="about__edu-desc">
-                  主修 Java 后端与计算机基础，把课程项目一路做成可以真正跑起来的系统。
-                  从单体到缓存、消息队列与搜索，再到现在正在尝试的 AI Agent。
-                </p>
-                <div className="about__path">
-                  <span>学习路径</span>
-                  <div>
-                    {learningPath.map((item) => (
-                      <em key={item}>{item}</em>
-                    ))}
-                  </div>
-                </div>
+        <section className="about__stack">
+          <p className="label">
+            <span className="label__dot" />
+            STACK / 工具箱
+          </p>
+          <div className="about__stack-grid">
+            {stackGroups.map((group) => (
+              <div className="about__stack-group" key={group.label}>
+                <span>{group.label}</span>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
+            ))}
+          </div>
+        </section>
 
-              <div className="about__skills frame">
-                <span className="about__edu-tag">SKILLS</span>
-                <h3>技能与方向</h3>
-                <p className="about__edu-meta">后端工程 · AI 应用 · 前端体验</p>
-                <div className="about__skill-list">
-                  {skills.map((skill) => (
-                    <div className="about__skill" key={skill.label}>
-                      <div className="about__skill-meta">
-                        <span>{skill.label}</span>
-                        <em>{skill.value}%</em>
-                      </div>
-                      <div
-                        className="about__skill-track"
-                        role="progressbar"
-                        aria-valuenow={skill.value}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={skill.label}
-                      >
-                        <span style={{ width: `${skill.value}%` }} />
-                      </div>
-                    </div>
+        <section className="about__resume">
+          <div className="about__resume-head">
+            <p className="label">
+              <span className="label__dot" />
+              RESUME / 一页简历
+            </p>
+            <Link to="/resume" className="text-link">
+              打开完整简历
+              <ArrowUpRight size={12} />
+            </Link>
+          </div>
+
+          <div className="about__resume-grid">
+            <div className="about__edu">
+              <span className="about__kicker">EDUCATION</span>
+              <h3>{site.school}</h3>
+              <p className="about__meta">
+                {site.major} · 本科 · {site.grade} / {site.location}
+              </p>
+              <p className="about__desc">
+                主修 Java 后端与计算机基础，把课程项目一路做成可以真正跑起来的系统。
+                从单体到缓存、消息队列与搜索，再到现在正在尝试的 AI Agent。
+              </p>
+              <div className="about__path">
+                <span>学习路径</span>
+                <div>
+                  {learningPath.map((item) => (
+                    <em key={item}>{item}</em>
                   ))}
                 </div>
-                <p className="about__skill-note">自评进度，只代表当前熟练度，不代表终点。</p>
-                <Link to="/resume" className="text-link">
-                  打开完整简历
-                  <ArrowUpRight size={12} />
-                </Link>
               </div>
             </div>
-          </section>
-        </Reveal>
+
+            <div className="about__skills">
+              <span className="about__kicker">SKILLS</span>
+              <h3>技能与方向</h3>
+              <p className="about__meta">后端工程 · AI 应用 · 前端体验</p>
+              <div className="about__skill-list">
+                {skills.map((skill) => (
+                  <div className="about__skill" key={skill.label}>
+                    <div className="about__skill-meta">
+                      <span>{skill.label}</span>
+                      <em>{skill.value}%</em>
+                    </div>
+                    <div
+                      className="about__skill-track"
+                      role="progressbar"
+                      aria-valuenow={skill.value}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={skill.label}
+                    >
+                      <span style={{ width: `${skill.value}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="about__skill-note">自评进度，只代表当前熟练度，不代表终点。</p>
+            </div>
+          </div>
+        </section>
 
         <Reveal>
           <section className="about__cta">
             <div>
               <p className="label">KEEP EXPLORING</p>
-              <h2>如果你也喜欢做点有趣的东西。</h2>
+              <h2>如果你也在准备面试，去八股那边看看。</h2>
             </div>
             <div className="about__cta-actions">
-              <Link to="/projects" className="btn btn--primary">
-                看看做过的项目
+              <Link to="/interview" className="btn btn--red">
+                刷几道题
                 <ArrowUpRight size={13} />
               </Link>
               <Link to="/writing" className="text-link">

@@ -5,12 +5,8 @@ import Nav from './components/Nav'
 import About from './pages/About'
 import Home from './pages/Home'
 import Interview from './pages/Interview'
-import Lab from './pages/Lab'
-import Moments from './pages/Moments'
 import NotFound from './pages/NotFound'
 import PostPage from './pages/PostPage'
-import Projects from './pages/Projects'
-import Quotes from './pages/Quotes'
 import Resume from './pages/Resume'
 import Writing from './pages/Writing'
 
@@ -42,24 +38,18 @@ export default function App() {
         跳到主要内容
       </a>
       <Nav />
-      <div className="shell">
-        <main id="main" className="page" key={location.pathname}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/writing" element={<Writing />} />
-            <Route path="/writing/:slug" element={<PostPage />} />
-            <Route path="/moments" element={<Moments />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/interview" element={<Interview />} />
-            <Route path="/lab" element={<Lab />} />
-            <Route path="/quotes" element={<Quotes />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/resume" element={<Resume />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <main id="main" className="page" key={location.pathname}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/interview" element={<Interview />} />
+          <Route path="/writing" element={<Writing />} />
+          <Route path="/writing/:slug" element={<PostPage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/resume" element={<Resume />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
     </>
   )
 }

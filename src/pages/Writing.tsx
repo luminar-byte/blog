@@ -48,7 +48,7 @@ export default function Writing() {
           <>
             写下来的，
             <br />
-            才算真正<span className="mark">想过。</span>
+            才算真正<span className="mark">想过</span>。
           </>
         }
         lead={
