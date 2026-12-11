@@ -31,7 +31,7 @@ export default function Lab() {
         <p className="page-head__lead">
           一片会回应你的小空间。移动鼠标，泡泡会轻轻躲开；
           <br />
-          点开大泡泡玩游戏，点开金色泡泡，抽一张今天的签。
+          点开大泡泡玩游戏，点开星象泡泡，抽一张今天的签。
         </p>
         <div className="lab-head__row">
           <button
@@ -60,7 +60,7 @@ export default function Lab() {
           </span>
           <span>
             <i className="lab-legend__dot lab-legend__dot--mystic" />
-            金色泡泡是今日占卜
+            星象泡泡是今日占卜
           </span>
           <span>
             <i className="lab-legend__dot" />

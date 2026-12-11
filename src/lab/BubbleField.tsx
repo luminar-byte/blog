@@ -40,12 +40,12 @@ type BubbleState = {
 }
 
 const TONES: [string, string, string][] = [
-  ['#f6e3d3', '#ecc3ad', '#d39a7f'],
-  ['#e2ebdd', '#c3d6bf', '#9db79b'],
-  ['#e8e1f1', '#d0c2e4', '#b0a0ca'],
-  ['#dde9f0', '#bcd3e0', '#94b2c5'],
-  ['#f4e9cf', '#e8d6a9', '#cdb57c'],
-  ['#f1dfe3', '#e0c1c9', '#c49ba7'],
+  ['#a5f3fc', '#67e8f9', '#22d3ee'],
+  ['#bae6fd', '#7dd3fc', '#38bdf8'],
+  ['#ddd6fe', '#c4b5fd', '#a78bfa'],
+  ['#cffafe', '#a5f3fc', '#67e8f9'],
+  ['#dbeafe', '#bfdbfe', '#93c5fd'],
+  ['#e9d5ff', '#d8b4fe', '#c084fc'],
 ]
 
 const SPECS: BubbleSpec[] = [

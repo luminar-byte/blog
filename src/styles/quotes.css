@@ -1,7 +1,5 @@
 .oracle-page {
   --oc-cyan: #67e8f9;
-  --oc-violet: #a78bfa;
-  --oc-gold: #fbbf24;
   --oc-bg: #070a12;
   position: relative;
   overflow: hidden;
@@ -47,7 +45,7 @@
   right: -140px;
   width: 460px;
   height: 460px;
-  background: rgba(167, 139, 250, 0.24);
+  background: rgba(30, 64, 175, 0.3);
   animation-delay: -6s;
 }
 
@@ -56,7 +54,7 @@
   left: 32%;
   width: 380px;
   height: 380px;
-  background: rgba(251, 191, 36, 0.14);
+  background: rgba(103, 232, 249, 0.12);
   animation-delay: -11s;
 }
 
@@ -116,7 +114,7 @@
 }
 
 .oracle-head__mark {
-  background: linear-gradient(100deg, var(--oc-cyan), #8bd3ff 40%, var(--oc-violet));
+  background: linear-gradient(100deg, var(--oc-cyan), #8bd3ff 40%, #a5f3fc);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -234,7 +232,7 @@
   cursor: crosshair;
   background:
     radial-gradient(60% 55% at 50% 46%, rgba(56, 189, 248, 0.1), transparent 70%),
-    radial-gradient(40% 40% at 50% 46%, rgba(167, 139, 250, 0.08), transparent 72%);
+    radial-gradient(40% 40% at 50% 46%, rgba(30, 64, 175, 0.14), transparent 72%);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -307,14 +305,14 @@
 .oracle-stage__rings i:nth-child(2) {
   width: 380px;
   height: 380px;
-  border-color: rgba(167, 139, 250, 0.13);
+  border-color: rgba(103, 232, 249, 0.12);
   animation: oracle-spin 52s linear infinite reverse;
 }
 
 .oracle-stage__rings i:nth-child(3) {
   width: 540px;
   height: 540px;
-  border-color: rgba(251, 191, 36, 0.08);
+  border-color: rgba(56, 189, 248, 0.08);
   animation: oracle-spin 78s linear infinite;
 }
 
@@ -447,11 +445,11 @@
 }
 
 .oracle-card.is-神 {
-  --card-accent: #fbbf24;
+  --card-accent: #67e8f9;
 }
 
 .oracle-card.is-花生 {
-  --card-accent: #c4b5fd;
+  --card-accent: #67e8f9;
 }
 
 .oracle-card__head {

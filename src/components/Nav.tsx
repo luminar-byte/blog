@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { allNavItems, moreItems, navItems, site } from '../data/site'
 import { ChevronDown, Close, Menu } from './Icons'
-import ThemeToggle from './ThemeToggle'
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -112,7 +111,6 @@ export default function Nav() {
         </nav>
 
         <div className="nav-actions">
-          <ThemeToggle />
           <button
             type="button"
             className="nav-menu-btn"

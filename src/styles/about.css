@@ -6,7 +6,7 @@
   border: 1px solid var(--line);
   border-radius: 22px;
   background: color-mix(in srgb, var(--surface) 76%, transparent);
-  box-shadow: 0 24px 48px -48px rgba(130, 85, 58, 0.5);
+  box-shadow: 0 24px 48px -48px rgba(0, 0, 0, 0.6);
 }
 
 .about-fact {
@@ -64,20 +64,12 @@
   aspect-ratio: 0.8;
   padding: 14px 14px 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(148, 197, 255, 0.16);
   border-radius: 32px;
   background: linear-gradient(160deg, var(--peach) 0%, var(--cream) 55%, var(--surface) 100%);
   box-shadow:
-    0 46px 80px -62px rgba(130, 85, 58, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-}
-
-[data-theme="dark"] .about-portrait__card {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: linear-gradient(160deg, #3a2a22 0%, #2e241d 55%, #221b17 100%);
-  box-shadow:
-    0 46px 80px -52px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 46px 80px -62px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .about-portrait__tag {
@@ -115,18 +107,13 @@
   left: 14px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(255, 250, 244, 0.84);
+  background: rgba(7, 12, 22, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.14em;
-  color: #6a4633;
-}
-
-[data-theme="dark"] .about-portrait__badge {
-  background: rgba(38, 30, 25, 0.74);
-  color: #f0d9c9;
+  color: var(--accent-soft);
 }
 
 .about-portrait__foot {
@@ -285,7 +272,7 @@
   border: 1px solid var(--line);
   border-radius: 28px;
   background: var(--surface);
-  box-shadow: 0 30px 60px -54px rgba(130, 85, 58, 0.5);
+  box-shadow: 0 30px 60px -54px rgba(0, 0, 0, 0.6);
 }
 
 .resume-card--skills {

@@ -6,7 +6,7 @@
   border: 1px solid var(--line);
   border-radius: 24px;
   background: color-mix(in srgb, var(--surface) 76%, transparent);
-  box-shadow: 0 24px 50px -48px rgba(130, 85, 58, 0.5);
+  box-shadow: 0 24px 50px -48px rgba(0, 0, 0, 0.6);
 }
 
 .moments-strip>div {
@@ -59,7 +59,7 @@
   border: 1px solid var(--line);
   border-radius: 26px;
   background: var(--surface);
-  box-shadow: 0 30px 58px -50px rgba(130, 85, 58, 0.5);
+  box-shadow: 0 30px 58px -50px rgba(0, 0, 0, 0.62);
   cursor: pointer;
   outline: none;
   transition:
@@ -76,7 +76,7 @@
 .moment-card:hover {
   transform: translateY(-5px);
   border-color: var(--line-strong);
-  box-shadow: 0 36px 66px -46px rgba(130, 85, 58, 0.45);
+  box-shadow: 0 36px 66px -46px rgba(0, 0, 0, 0.55);
 }
 
 .moment-card--feature {
@@ -129,17 +129,12 @@
   gap: 6px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(255, 250, 244, 0.84);
+  background: rgba(7, 12, 22, 0.7);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-size: 11px;
   font-weight: 500;
-  color: #6a4633;
-}
-
-[data-theme="dark"] .moment-card__role {
-  background: rgba(38, 30, 25, 0.74);
-  color: #f0d9c9;
+  color: var(--accent-soft);
 }
 
 .moment-card__body {
@@ -324,7 +319,7 @@
   display: grid;
   place-items: center;
   padding: clamp(14px, 4vw, 44px);
-  background: rgba(44, 30, 22, 0.44);
+  background: rgba(2, 6, 14, 0.66);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: dog-panel-fade 0.28s ease both;
@@ -340,7 +335,7 @@
   border: 1px solid var(--line);
   border-radius: 28px;
   background: var(--surface);
-  box-shadow: 0 64px 120px -56px rgba(58, 36, 24, 0.8);
+  box-shadow: 0 64px 120px -56px rgba(0, 0, 0, 0.85);
   animation: dog-panel-rise 0.5s var(--ease-out) both;
 }
 
@@ -395,7 +390,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 46%, rgba(34, 22, 16, 0.66) 100%);
+  background: linear-gradient(180deg, transparent 46%, rgba(2, 6, 14, 0.72) 100%);
 }
 
 .dog-panel__role {
@@ -408,17 +403,12 @@
   gap: 6px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(255, 250, 244, 0.86);
+  background: rgba(7, 12, 22, 0.74);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-size: 11px;
   font-weight: 500;
-  color: #6a4633;
-}
-
-[data-theme="dark"] .dog-panel__role {
-  background: rgba(38, 30, 25, 0.78);
-  color: #f0d9c9;
+  color: var(--accent-soft);
 }
 
 .dog-panel__id {
@@ -431,7 +421,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
-  color: #fdf3e7;
+  color: #e7ecf5;
 }
 
 .dog-panel__id strong {

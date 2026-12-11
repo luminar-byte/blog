@@ -32,8 +32,8 @@
       color-mix(in srgb, var(--cream) 40%, var(--surface)) 0%,
       var(--surface) 42%);
   box-shadow:
-    0 60px 100px -80px rgba(130, 85, 58, 0.6),
-    0 20px 40px -36px rgba(130, 85, 58, 0.35);
+    0 60px 100px -80px rgba(0, 0, 0, 0.75),
+    0 20px 40px -36px rgba(0, 0, 0, 0.5);
 }
 
 .resume-sheet::before {
@@ -41,7 +41,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, var(--copper), #e8b494 46%, transparent 82%);
+  background: linear-gradient(90deg, var(--copper), #a5f3fc 46%, transparent 82%);
   opacity: 0.75;
 }
 
@@ -393,8 +393,7 @@
 }
 
 @media print {
-  :root,
-  [data-theme="dark"] {
+  :root {
     --bg: #ffffff;
     --surface: #ffffff;
     --surface-2: #ffffff;
@@ -404,7 +403,8 @@
     --line: rgba(28, 25, 23, 0.16);
     --line-strong: rgba(28, 25, 23, 0.28);
     --cream: #f7f2ec;
-    --copper: #a85c33;
+    --copper: #1e3a5f;
+    color-scheme: light;
   }
 
   @page {
