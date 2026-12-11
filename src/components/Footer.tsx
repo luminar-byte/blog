@@ -10,6 +10,7 @@ const FOOTER_LINES: Record<string, { zh: string; en: string }> = {
   '/projects': { zh: '做点喜欢的事，', en: 'build with heart.' },
   '/interview': { zh: '别急，慢慢来，', en: 'trust yourself.' },
   '/lab': { zh: '玩一会儿吧，', en: 'play is progress.' },
+  '/quotes': { zh: '神说要有光，', en: 'let there be quote.' },
   '/about': { zh: '很高兴认识你，', en: 'nice to meet you.' },
   '/resume': { zh: '一步一步来，', en: 'one step at a time.' },
 }

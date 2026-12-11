@@ -11,6 +11,7 @@ import './styles/interview.css'
 import './styles/about.css'
 import './styles/resume.css'
 import './styles/lab.css'
+import './styles/quotes.css'
 
 createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>

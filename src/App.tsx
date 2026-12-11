@@ -10,6 +10,7 @@ import Moments from './pages/Moments'
 import NotFound from './pages/NotFound'
 import PostPage from './pages/PostPage'
 import Projects from './pages/Projects'
+import Quotes from './pages/Quotes'
 import Resume from './pages/Resume'
 import Writing from './pages/Writing'
 
@@ -62,6 +63,7 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/interview" element={<Interview />} />
           <Route path="/lab" element={<Lab />} />
+          <Route path="/quotes" element={<Quotes />} />
           <Route path="/about" element={<About />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="*" element={<NotFound />} />

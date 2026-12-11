@@ -25,6 +25,7 @@ export const moreItems = [
   { to: '/projects', label: '项目', en: 'PROJECTS', index: '05' },
   { to: '/interview', label: '八股', en: 'INTERVIEW', index: '06' },
   { to: '/lab', label: '实验室', en: 'LAB', index: '07' },
+  { to: '/quotes', label: '语录', en: 'ORACLE', index: '08' },
 ]
 
 export const allNavItems = [...navItems, ...moreItems]
