@@ -1,157 +1,120 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { allNavItems, moreItems, navItems, site } from '../data/site'
-import { ChevronDown, Close, Menu } from './Icons'
+import { allNavItems, site } from '../data/site'
+import { useLocalTime } from '../lib/useLocalTime'
+import { ArrowUpRight, Close, Menu } from './Icons'
 
 export default function Nav() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const time = useLocalTime()
   const location = useLocation()
-  const moreRef = useRef<HTMLDivElement>(null)
-
-  const moreActive = moreItems.some((item) => location.pathname.startsWith(item.to))
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const current =
+    allNavItems.find(
+      (item) => item.to !== '/' && location.pathname.startsWith(item.to),
+    ) ?? allNavItems[0]
 
   useEffect(() => {
-    setMenuOpen(false)
-    setMoreOpen(false)
+    setOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
-  useEffect(() => {
-    if (!moreOpen) return
-
-    const onPointerDown = (event: MouseEvent | TouchEvent) => {
-      if (moreRef.current && !moreRef.current.contains(event.target as Node)) {
-        setMoreOpen(false)
-      }
-    }
-
-    document.addEventListener('mousedown', onPointerDown)
-    document.addEventListener('touchstart', onPointerDown)
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown)
-      document.removeEventListener('touchstart', onPointerDown)
-    }
-  }, [moreOpen])
-
-  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false)
-        setMoreOpen(false)
-      }
+      if (event.key === 'Escape') setOpen(false)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
-    <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
-      <div className="site-nav__inner">
-        <Link to="/" className="logo" aria-label={`${site.name} · 回到首页`}>
-          <span className="logo__mark">E.</span>
-          <span className="logo__text">
-            {site.name}
-            <em>{site.latin}</em>
+    <>
+      <aside className="rail">
+        <Link to="/" className="rail__brand" aria-label={`${site.name} · 返回首页`}>
+          <span className="rail__mark">E/L</span>
+          <span className="rail__brand-text">
+            <b>{site.name.toUpperCase()}</b>
+            <span>SIGNAL / 2026</span>
           </span>
         </Link>
 
-        <nav className="nav-links" aria-label="主导航">
-          {navItems.map((item) => (
+        <nav className="rail__nav" aria-label="主导航">
+          {allNavItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
-              className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
+              className={({ isActive }) => `rail__link${isActive ? ' is-active' : ''}`}
             >
-              {item.label}
+              <i>{item.index}</i>
+              <span>{item.label}</span>
+              <em>{item.en}</em>
             </NavLink>
           ))}
+        </nav>
 
-          <div className="nav-more" ref={moreRef}>
-            <button
-              type="button"
-              className={`nav-more__btn${moreActive ? ' is-active' : ''}`}
-              aria-expanded={moreOpen}
-              aria-haspopup="true"
-              onClick={() => setMoreOpen((value) => !value)}
-            >
-              更多
-              <ChevronDown />
-            </button>
-
-            <div className={`nav-more__menu${moreOpen ? ' is-open' : ''}`}>
-              {moreItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) => `nav-more__link${isActive ? ' is-active' : ''}`}
-                  tabIndex={moreOpen ? 0 : -1}
-                >
-                  {item.label}
-                  <em>{item.en}</em>
-                </NavLink>
-              ))}
-            </div>
+        <div className="rail__foot">
+          <div className="rail__clock">
+            <span>{time || '--:--'}</span>
+            <em>UTC+8</em>
           </div>
-        </nav>
-
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="nav-menu-btn"
-            aria-label={menuOpen ? '关闭菜单' : '打开菜单'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((value) => !value)}
-          >
-            {menuOpen ? <Close /> : <Menu />}
-          </button>
-        </div>
-      </div>
-
-      <div
-        id="mobile-menu"
-        className={`mobile-menu${menuOpen ? ' is-open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <nav className="mobile-menu__nav" aria-label="移动端主导航">
-          {allNavItems.map((item, index) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `mobile-menu__link${isActive ? ' is-active' : ''}`}
-              style={{ transitionDelay: menuOpen ? `${120 + index * 45}ms` : '0ms' }}
-              tabIndex={menuOpen ? 0 : -1}
-              onClick={() => setMenuOpen(false)}
-            >
-              <span className="mobile-menu__index">{item.index}</span>
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="mobile-menu__foot">
-          <span>{site.tagline}</span>
-          <span>
-            © {new Date().getFullYear()} {site.name}
+          <p className="rail__status">
+            <i />
+            OPEN TO INTERNSHIP
+          </p>
+          <a className="rail__mail" href={`mailto:${site.email}`}>
+            {site.email}
+            <ArrowUpRight size={10} />
+          </a>
+          <span className="rail__locale">
+            {site.location} · CN / {site.grade}
           </span>
         </div>
+      </aside>
+
+      <header className="topbar">
+        <Link to="/" className="topbar__brand" aria-label={`${site.name} · 返回首页`}>
+          <span>E/L</span>
+          {site.name.toUpperCase()}
+        </Link>
+        <span className="topbar__index">
+          {current.index} / {current.en}
+        </span>
+        <button
+          type="button"
+          className="topbar__btn"
+          aria-label={open ? '关闭菜单' : '打开菜单'}
+          aria-expanded={open}
+          aria-controls="site-sheet"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <Close size={18} /> : <Menu size={18} />}
+        </button>
+      </header>
+
+      <div id="site-sheet" className={`drawer${open ? ' is-open' : ''}`} aria-hidden={!open}>
+        <nav className="drawer__nav" aria-label="移动端导航">
+          {allNavItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => `drawer__link${isActive ? ' is-active' : ''}`}
+              tabIndex={open ? 0 : -1}
+            >
+              <i>{item.index}</i>
+              {item.label}
+              <em>{item.en}</em>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="drawer__foot">
+          <span>{time || '--:--'} UTC+8 · {site.grade}</span>
+          <span>© {new Date().getFullYear()} {site.name}</span>
+        </div>
       </div>
-    </header>
+    </>
   )
 }

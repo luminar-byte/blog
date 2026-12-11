@@ -71,7 +71,7 @@ export default function GameDialog({ game, onClose }: GameDialogProps) {
       >
         <header className="game-dialog__head">
           <div>
-            <p className="eyebrow">{meta.latin}</p>
+            <p className="label">{meta.latin}</p>
             <h2 id="game-title">{meta.name}</h2>
           </div>
           <button

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PageHead from '../components/PageHead'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
 import { site } from '../data/site'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -108,46 +109,55 @@ export default function Resume() {
 
   return (
     <>
-      <section className="page-head container resume-head">
-        <p className="eyebrow">
-          <span className="eyebrow__dot" />
-          RESUME / ONE PAGE
-        </p>
-        <h1>
-          一份简历，
-          <br />
-          把做过的事<span className="ink-mark">讲清楚。</span>
-        </h1>
-        <p className="page-head__lead">
-          Java 后端开发实习 · {site.grade} · 2029 届
-          <br />
-          教育背景、专业技能与项目经历，都整理在这一页里。
-        </p>
-        <div className="resume-actions">
+      <PageHead
+        index="09"
+        label="RESUME"
+        stamp="A4 / PRINT READY"
+        title={
+          <>
+            一份简历，
+            <br />
+            把做过的事<span className="mark">讲清楚。</span>
+          </>
+        }
+        lead={
+          <>
+            Java 后端开发实习 · {site.grade} · 2029 届
+            <br />
+            教育背景、专业技能与项目经历，都整理在这一页里。
+          </>
+        }
+        meta={[
+          { label: 'ROLE', value: '后端实习' },
+          { label: 'FORMAT', value: 'A4 / PDF' },
+          { label: 'STATUS', value: 'OPEN' },
+        ]}
+      />
+
+      <section className="resume">
+        <div className="resume__actions">
           <button type="button" className="btn btn--primary" onClick={() => window.print()}>
             打印 / 保存 PDF
-            <ArrowUpRight />
+            <ArrowUpRight size={13} />
           </button>
-          <Link to="/about" className="btn btn--ghost">
+          <Link to="/about" className="btn">
             返回关于
-            <ArrowRight />
+            <ArrowRight size={13} />
           </Link>
         </div>
-      </section>
 
-      <section className="container resume-wrap">
-        <article className="resume-sheet">
-          <header className="resume-sheet__head">
-            <div className="resume-sheet__intro">
-              <p className="resume-sheet__eyebrow">JAVA BACKEND ENGINEER · INTERN</p>
+        <article className="sheet">
+          <header className="sheet__head">
+            <div className="sheet__intro">
+              <p className="sheet__eyebrow">JAVA BACKEND ENGINEER · INTERN</p>
               <h2>{site.name}</h2>
-              <p className="resume-sheet__role">Java 后端开发工程师（实习）</p>
-              <p className="resume-sheet__meta">
+              <p className="sheet__role">Java 后端开发工程师（实习）</p>
+              <p className="sheet__meta">
                 2029 届 · {site.grade} · 求职意向：Java 后端开发实习
               </p>
             </div>
 
-            <ul className="resume-contact">
+            <ul className="sheet__contact">
               <li>
                 <span>EMAIL</span>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -161,29 +171,29 @@ export default function Resume() {
             </ul>
           </header>
 
-          <section className="resume-section">
-            <div className="resume-section__title">
+          <section className="sheet__section">
+            <div className="sheet__title">
               <h3>教育背景</h3>
               <em>EDUCATION</em>
             </div>
-            <div className="resume-edu">
+            <div className="sheet__edu">
               <div>
                 <strong>{site.school}</strong>
                 <span>{site.major}（本科）</span>
               </div>
               <time>{site.period}</time>
             </div>
-            <p className="resume-section__desc">
+            <p className="sheet__desc">
               主修课程：数据结构、操作系统、计算机网络、数据库原理、Java 程序设计。
             </p>
           </section>
 
-          <section className="resume-section">
-            <div className="resume-section__title">
+          <section className="sheet__section">
+            <div className="sheet__title">
               <h3>个人优势</h3>
               <em>STRENGTHS</em>
             </div>
-            <ul className="resume-strengths">
+            <ul className="sheet__strengths">
               {strengths.map((item) => (
                 <li key={item.label}>
                   <strong>{item.label}</strong>
@@ -193,15 +203,15 @@ export default function Resume() {
             </ul>
           </section>
 
-          <section className="resume-section">
-            <div className="resume-section__title">
+          <section className="sheet__section">
+            <div className="sheet__title">
               <h3>项目经历</h3>
               <em>PROJECTS</em>
             </div>
 
             {projects.map((project) => (
-              <article className="resume-project" key={project.name}>
-                <header className="resume-project__head">
+              <article className="sheet__project" key={project.name}>
+                <header className="sheet__project-head">
                   <div>
                     <h4>{project.name}</h4>
                     <p>{project.latin}</p>
@@ -209,16 +219,16 @@ export default function Resume() {
                   <span>{project.meta}</span>
                 </header>
 
-                <p className="resume-project__stack">
+                <p className="sheet__stack">
                   <span>技术栈</span>
                   {project.stack}
                 </p>
-                <p className="resume-project__summary">{project.summary}</p>
+                <p className="sheet__summary">{project.summary}</p>
 
-                <ol className="resume-project__points">
+                <ol className="sheet__points">
                   {project.points.map((point) => (
                     <li key={point.index}>
-                      <span className="resume-project__index">{point.index}</span>
+                      <span className="sheet__point-index">{point.index}</span>
                       <div>
                         <strong>{point.label}</strong>
                         <p>{point.text}</p>
@@ -230,7 +240,7 @@ export default function Resume() {
             ))}
           </section>
 
-          <footer className="resume-sheet__foot">
+          <footer className="sheet__foot">
             <span>感谢阅读，期待与你聊聊。</span>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </footer>

@@ -1,6 +1,7 @@
 import { useDeferredValue, useState } from 'react'
+import PageHead from '../components/PageHead'
 import Reveal from '../components/Reveal'
-import { ChevronDown, ChevronLeft, ChevronRight, Search } from '../components/Icons'
+import { ChevronDown, Search } from '../components/Icons'
 import { interviewCategories, interviewQuestions } from '../data/interview'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -10,9 +11,6 @@ export default function Interview() {
   const [activeCategory, setActiveCategory] = useState('全部')
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string | null>(interviewQuestions[0]?.id ?? null)
-  const [sidebarOpen, setSidebarOpen] = useState(
-    () => typeof window === 'undefined' || window.matchMedia('(min-width: 901px)').matches,
-  )
   const deferredQuery = useDeferredValue(query)
 
   usePageMeta(
@@ -46,112 +44,84 @@ export default function Interview() {
     window.setTimeout(() => {
       const body = document.getElementById(`qa-body-${id}`)
       if (!body) return
-      const top = body.getBoundingClientRect().top + window.scrollY - 120
+      const top = body.getBoundingClientRect().top + window.scrollY - 110
       window.scrollTo({ top, behavior: 'smooth' })
-    }, 560)
+    }, 460)
   }
 
   return (
     <>
-      <section className="page-head container">
-        <p className="eyebrow">
-          <span className="eyebrow__dot" />
-          INTERVIEW / {String(interviewQuestions.length).padStart(2, '0')} QUESTIONS
-        </p>
-        <h1>
-          把八股，
-          <br />
-          答成自己的<span className="ink-mark">理解。</span>
-        </h1>
-        <p className="page-head__lead">
-          面试题只是索引，真正重要的是背后的取舍。
-          <br />
-          这里记录我整理过的答案，以及愿意继续追问的地方。
-        </p>
-      </section>
+      <PageHead
+        index="05"
+        label="INTERVIEW / QA"
+        stamp={`${String(interviewQuestions.length).padStart(2, '0')} QUESTIONS`}
+        title={
+          <>
+            把八股，
+            <br />
+            答成自己的<span className="mark">理解。</span>
+          </>
+        }
+        lead={
+          <>
+            面试题只是索引，真正重要的是背后的取舍。
+            <br />
+            这里记录我整理过的答案，以及愿意继续追问的地方。
+          </>
+        }
+        meta={[
+          { label: 'TOTAL', value: `${interviewQuestions.length} 问` },
+          { label: 'TOPICS', value: `${interviewCategories.length} 类` },
+          { label: 'REVIEW', value: 'ONGOING' },
+        ]}
+      />
 
-      <section
-        className={`container interview-layout${sidebarOpen ? '' : ' is-collapsed'}`}
-      >
-        <aside className="interview-sidebar" aria-label="八股分类目录">
-          <div className="interview-sidebar__head">
-            <div className="interview-sidebar__label">
-              <span className="interview-sidebar__title">分类目录</span>
-              <span className="interview-sidebar__latin">INTERVIEW / INDEX</span>
-            </div>
-            <button
-              type="button"
-              className="interview-sidebar__toggle"
-              aria-expanded={sidebarOpen}
-              aria-controls="interview-categories"
-              aria-label={sidebarOpen ? '收起分类侧栏' : '展开分类侧栏'}
-              onClick={() => setSidebarOpen((value) => !value)}
-            >
-              {sidebarOpen ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
-            </button>
+      <section className="qa-wrap">
+        <aside className="qa-side" aria-label="八股分类">
+          <div className="qa-side__head">
+            <span className="label">INDEX / 分类</span>
+            <span className="qa-side__total">{interviewQuestions.length}</span>
           </div>
-
-          {sidebarOpen ? (
-            <>
-              <nav
-                id="interview-categories"
-                className="interview-cats"
-                aria-label="按知识分类筛选"
+          <nav className="qa-cats">
+            {categories.map((category) => (
+              <button
+                type="button"
+                key={category}
+                className={`qa-cat${activeCategory === category ? ' is-active' : ''}`}
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
               >
-                {categories.map((category) => (
-                  <button
-                    type="button"
-                    key={category}
-                    className={`interview-cat${activeCategory === category ? ' is-active' : ''
-                      }`}
-                    aria-pressed={activeCategory === category}
-                    onClick={() => setActiveCategory(category)}
-                  >
-                    <span className="interview-cat__name">{category}</span>
-                    <span className="interview-cat__count">{countOf(category)}</span>
-                  </button>
-                ))}
-              </nav>
-
-              <p className="interview-sidebar__note">
-                {interviewCategories.length} 个分类 · {interviewQuestions.length} 问
-              </p>
-            </>
-          ) : (
-            <span className="interview-sidebar__rail" aria-hidden="true">
-              CATEGORIES
-            </span>
-          )}
+                <span>{category}</span>
+                <em>{String(countOf(category)).padStart(2, '0')}</em>
+              </button>
+            ))}
+          </nav>
+          <p className="qa-side__note">答案会继续补充，也会继续被推翻。</p>
         </aside>
 
-        <div className="interview-main">
-          <div className="interview-toolbar">
-            <div className="interview-toolbar__meta">
-              <span className="interview-toolbar__category">
-                {activeCategory === '全部' ? '全部题目' : activeCategory}
-              </span>
-              <span className="interview-toolbar__count" aria-live="polite">
-                共 {filtered.length} 问
-              </span>
-            </div>
-
-            <label className="search-field interview-search">
-              <Search />
+        <div className="qa-main">
+          <div className="qa-toolbar">
+            <span className="qa-toolbar__meta" aria-live="polite">
+              {activeCategory === '全部' ? 'ALL TOPICS' : activeCategory.toUpperCase()} /{' '}
+              {String(filtered.length).padStart(2, '0')} 问
+            </span>
+            <label className="field qa-search">
+              <Search size={14} />
               <span className="sr-only">搜索八股题</span>
               <input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="搜索题目或关键词"
+                placeholder="SEARCH QUESTION"
               />
             </label>
           </div>
 
           {filtered.length === 0 ? (
-            <div className="empty-state">
-              <p className="empty-state__title">没有找到相关的问题。</p>
+            <div className="empty">
+              <p className="empty__title">没有找到相关的问题。</p>
               <p>换个关键词，或者回到全部分类。</p>
-              <button type="button" className="btn btn--ghost" onClick={resetFilters}>
+              <button type="button" className="btn btn--small" onClick={resetFilters}>
                 清除筛选
               </button>
             </div>
@@ -160,7 +130,7 @@ export default function Interview() {
               {filtered.map((item, index) => {
                 const open = openId === item.id
                 return (
-                  <Reveal key={item.id} delay={Math.min(index * 25, 180)}>
+                  <Reveal key={item.id} delay={Math.min(index * 20, 160)}>
                     <article className={`qa${open ? ' is-open' : ''}`}>
                       <button
                         type="button"
@@ -207,8 +177,6 @@ export default function Interview() {
               })}
             </div>
           )}
-
-          <p className="qa-note">答案会继续补充，也会继续被推翻。</p>
         </div>
       </section>
     </>

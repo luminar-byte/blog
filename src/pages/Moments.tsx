@@ -1,492 +1,257 @@
-import { useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import PageHead from '../components/PageHead'
 import Reveal from '../components/Reveal'
-import { ArrowRight, ArrowUpRight, Paw } from '../components/Icons'
-import { catImage, cats } from '../data/cats'
 import { site } from '../data/site'
 import { usePageMeta } from '../lib/usePageMeta'
 
-type VisualKind =
-  | 'focus'
-  | 'social'
-  | 'slack'
-  | 'meal'
-  | 'battery'
-  | 'night'
-  | 'calendar'
-
-type DogPanel = {
-  kicker: string
+type LogEntry = {
+  id: string
+  date: string
+  time: string
+  tag: 'SITE' | 'BACKEND' | 'STUDY' | 'AI' | 'FRONTEND' | 'LIFE'
   title: string
-  intro: string
-  stats: { label: string; value: string }[]
-  note: string
-  visual: VisualKind
+  text: string
 }
 
-const panels: Record<string, DogPanel> = {
-  mochi: {
-    kicker: 'WORK LOG',
-    title: '今日工作台',
-    intro: '上午写接口，下午改需求，键盘几乎没停过。',
-    stats: [
-      { label: '专注时长', value: '4h 12m' },
-      { label: '提交次数', value: '6 次' },
-      { label: '有效代码', value: '+312 行' },
-      { label: '被打断', value: '2 次' },
-    ],
-    note: '今日关键词：编译通过。',
-    visual: 'focus',
+const logs: LogEntry[] = [
+  {
+    id: '023',
+    date: '2026.12.11',
+    time: '23:40',
+    tag: 'SITE',
+    title: '把博客整个拆了重建',
+    text: '删掉悬浮胶囊导航、光斑背景和所有照片，换成左侧导航轨配单一强调色。结构、排版、动效全部重写，只留下真正想保留的内容。',
   },
-  pudding: {
-    kicker: 'SOCIAL METER',
-    title: '今日社交',
-    intro: '大部分时间在睡觉，剩下一点时间留给你。',
-    stats: [
-      { label: '打招呼', value: '12 次' },
-      { label: '被摸头', value: '23 次' },
-      { label: '新朋友', value: '3 位' },
-      { label: '社交余额', value: '18%' },
-    ],
-    note: '电量不高，但对你永远在线。',
-    visual: 'social',
+  {
+    id: '022',
+    date: '2026.12.09',
+    time: '21:15',
+    tag: 'BACKEND',
+    title: 'TraceSage：链路列表接口收口',
+    text: '列表不返回大字段，分页参数设置上限；Elasticsearch 只负责检索，MySQL 仍是权威存储，双写失败只记录告警。',
   },
-  latte: {
-    kicker: 'SLACK REPORT',
-    title: '摸鱼时长',
-    intro: '沙发第二格，阳光正好，今日摸鱼 KPI 已完成。',
-    stats: [
-      { label: '今日摸鱼', value: '3h 26m' },
-      { label: '全站排名', value: '1 / 7' },
-      { label: '最佳地点', value: '沙发第二格' },
-      { label: '返工率', value: '0%' },
-    ],
-    note: '距离今日摸鱼目标还差 34 分钟。',
-    visual: 'slack',
+  {
+    id: '021',
+    date: '2026.12.04',
+    time: '00:20',
+    tag: 'STUDY',
+    title: '重读 MySQL 索引',
+    text: '回表、覆盖索引、最左前缀。把之前背过的结论，逐个换成执行计划里能亲眼看见的东西。',
   },
-  biscuit: {
-    kicker: 'MEAL TRACKER',
-    title: '干饭进度',
-    intro: '两顿正餐，一次加餐，碗底已经检查过。',
-    stats: [
-      { label: '今日干饭', value: '2 顿' },
-      { label: '距离下一顿', value: '00:47' },
-      { label: '最爱', value: '冻干鸡肉' },
-      { label: '碗底干净度', value: '100%' },
-    ],
-    note: '干饭是头等大事，其他都可以排队。',
-    visual: 'meal',
+  {
+    id: '020',
+    date: '2026.11.28',
+    time: '22:05',
+    tag: 'AI',
+    title: '给 RAG 加上引用溯源',
+    text: '回答末尾标注来源片段。宁可少答一点，也要让人能回到原文自己验证。',
   },
-  bean: {
-    kicker: 'CHARGE STATUS',
-    title: '剩余电量',
-    intro: '蜷成一团，挨着充电线，正在缓慢回血。',
-    stats: [
-      { label: '当前电量', value: '82%' },
-      { label: '午睡时长', value: '1h 35m' },
-      { label: '充电姿势', value: '侧躺团子' },
-      { label: '预计满电', value: '15:40' },
-    ],
-    note: '先充会儿电，再继续发光。',
-    visual: 'battery',
+  {
+    id: '019',
+    date: '2026.11.21',
+    time: '19:30',
+    tag: 'LIFE',
+    title: '下午三点的操场',
+    text: '跑完两公里，回来继续改 bug。身体和代码都需要一点耐心。',
   },
-  pepper: {
-    kicker: 'NIGHT SHIFT',
-    title: '夜间在线',
-    intro: '城市熄灯之后，它才刚开始上班。',
-    stats: [
-      { label: '凌晨在线', value: '2h 08m' },
-      { label: '最晚提交', value: '01:47' },
-      { label: '夜间代码', value: '96 行' },
-      { label: '看住的灯', value: '1,204 盏' },
-    ],
-    note: '你负责代码，我负责看夜景。',
-    visual: 'night',
+  {
+    id: '018',
+    date: '2026.11.16',
+    time: '23:55',
+    tag: 'FRONTEND',
+    title: '把页面动效减到最少',
+    text: '删掉一半 transition 之后，剩下的那几处反而更清楚。动效应该解释层级，而不是提醒你它在动。',
   },
-  sesame: {
-    kicker: 'STUDY CALENDAR',
-    title: '学习日历',
-    intro: '十一月，陪读记录。每一天都有一个小小的进度。',
-    stats: [
-      { label: '本周学习', value: '5 天' },
-      { label: '连续打卡', value: '12 天' },
-      { label: '最长专注', value: '2h 40m' },
-      { label: '今日状态', value: '在读书' },
-    ],
-    note: '书可以慢慢读，我就在这儿。',
-    visual: 'calendar',
+  {
+    id: '017',
+    date: '2026.11.11',
+    time: '20:40',
+    tag: 'BACKEND',
+    title: 'RabbitMQ 延迟消息关单',
+    text: '订单超时关闭、库存回补、优惠券释放，一条延迟消息串起来。兜底的定时任务仍然保留。',
   },
-}
-
-const focusWeek = [
-  { day: '一', hours: 2.4 },
-  { day: '二', hours: 3.6 },
-  { day: '三', hours: 1.8 },
-  { day: '四', hours: 3.2 },
-  { day: '五', hours: 4.2 },
-  { day: '六', hours: 0.8 },
-  { day: '日', hours: 0.3 },
+  {
+    id: '016',
+    date: '2026.11.02',
+    time: '01:10',
+    tag: 'STUDY',
+    title: '期中之后的空档',
+    text: '把落下的 JVM 笔记补完，GC 日志终于能读懂一点。慢，但确实在往前走。',
+  },
+  {
+    id: '015',
+    date: '2026.10.27',
+    time: '22:30',
+    tag: 'BACKEND',
+    title: 'MukoBazaar 完整复盘',
+    text: '防超卖最终落在 Redis 原子预扣减加数据库乐观锁兜底，补偿任务每五分钟扫一次，接受最终一致。',
+  },
+  {
+    id: '014',
+    date: '2026.10.15',
+    time: '21:00',
+    tag: 'AI',
+    title: '第一次跑通 LangChain4j',
+    text: '模型成功调用工具的那一刻，比想象中安静。接下来要处理的是错误、重试和边界。',
+  },
+  {
+    id: '013',
+    date: '2026.09.30',
+    time: '18:20',
+    tag: 'LIFE',
+    title: '国庆前的图书馆',
+    text: '人很少，适合把学习路线重新排一遍。把「想学」改成「这周做什么」。',
+  },
+  {
+    id: '012',
+    date: '2026.09.12',
+    time: '20:00',
+    tag: 'STUDY',
+    title: '大二上的第一周',
+    text: '课表变满，还是给代码留了晚上。这学期想把 Spring Cloud 和消息队列真正用进项目里。',
+  },
 ]
 
-const calendarDays = Array.from({ length: 30 }, (_, index) => index + 1)
-const calendarMarked = new Set([2, 3, 5, 6, 9, 10, 12, 13])
-const calendarToday = 13
+const filters = ['全部', 'SITE', 'BACKEND', 'STUDY', 'AI', 'FRONTEND', 'LIFE'] as const
 
-const meals = [
-  { time: '08:10', name: '早餐', state: '已光盘' },
-  { time: '12:30', name: '午餐', state: '已光盘' },
-  { time: '18:30', name: '晚餐', state: '准备中' },
+const nowRows = [
+  { label: '在做', value: 'TraceSage 链路检索与拓扑' },
+  { label: '在学', value: 'LangChain4j / RAG 工程化' },
+  { label: '在读', value: 'MySQL 索引与事务' },
 ]
-
-const nightLog = [
-  { time: '22:00', label: '出门巡逻一圈', key: false },
-  { time: '00:00', label: '回到窗边值班', key: false },
-  { time: '01:47', label: '陪你提交最后一次代码', key: true },
-  { time: '02:30', label: '城市熄灯，它还在', key: false },
-]
-
-function PanelVisual({ visual }: { visual: VisualKind }) {
-  if (visual === 'focus') {
-    const max = Math.max(...focusWeek.map((item) => item.hours))
-    return (
-      <div className="dog-panel__visual">
-        <div className="panel-bars" aria-hidden="true">
-          {focusWeek.map((item, index) => (
-            <div className="panel-bars__col" key={item.day}>
-              <span className="panel-bars__value">{item.hours}h</span>
-              <span className="panel-bars__track">
-                <span
-                  className={`panel-bars__bar${index === 4 ? ' is-today' : ''}`}
-                  style={{ height: `${Math.round((item.hours / max) * 84)}px` }}
-                />
-              </span>
-              <span className="panel-bars__label">{item.day}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  }
-
-  if (visual === 'social') {
-    return (
-      <div className="dog-panel__visual">
-        <div className="panel-gauge" aria-hidden="true">
-          <div className="panel-gauge__bar">
-            <span style={{ width: '18%' }} />
-          </div>
-          <div className="panel-gauge__labels">
-            <span>社交余额</span>
-            <strong>18%</strong>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (visual === 'slack') {
-    return (
-      <div className="dog-panel__visual">
-        <div className="panel-donut" aria-hidden="true">
-          <div className="panel-donut__ring">
-            <span>86%</span>
-          </div>
-          <div className="panel-donut__copy">
-            <strong>今日摸鱼 3h 26m</strong>
-            <span>目标 4h · 还差 34 分钟</span>
-            <span>姿势：肚皮朝上，眼睛半闭</span>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (visual === 'meal') {
-    return (
-      <div className="dog-panel__visual">
-        <ul className="panel-meals">
-          {meals.map((meal) => (
-            <li className={meal.state === '已光盘' ? 'is-done' : undefined} key={meal.name}>
-              <span>{meal.time}</span>
-              <strong>{meal.name}</strong>
-              <em>{meal.state}</em>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
-
-  if (visual === 'battery') {
-    return (
-      <div className="dog-panel__visual">
-        <div className="panel-battery" aria-hidden="true">
-          <div className="panel-battery__row">
-            <span className="panel-battery__shell">
-              <span className="panel-battery__fill" style={{ width: '82%' }} />
-            </span>
-            <span className="panel-battery__cap" />
-          </div>
-          <p>82% · 充电中 · 预计 15:40 满电</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (visual === 'night') {
-    return (
-      <div className="dog-panel__visual">
-        <div className="panel-night">
-          {nightLog.map((entry) => (
-            <div className={`panel-night__row${entry.key ? ' is-key' : ''}`} key={entry.time}>
-              <span className="panel-night__time">{entry.time}</span>
-              <span className="panel-night__dot" aria-hidden="true" />
-              <span className="panel-night__label">{entry.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="dog-panel__visual">
-      <div className="panel-calendar">
-        <div className="panel-calendar__head">
-          <strong>2026 / 11</strong>
-          <span>NOVEMBER</span>
-        </div>
-        <div className="panel-calendar__week" aria-hidden="true">
-          {['日', '一', '二', '三', '四', '五', '六'].map((day) => (
-            <span key={day}>{day}</span>
-          ))}
-        </div>
-        <div className="panel-calendar__grid">
-          {calendarDays.map((day) => (
-            <span
-              className={`panel-calendar__day${calendarMarked.has(day) ? ' is-marked' : ''}${day === calendarToday ? ' is-today' : ''
-                }`}
-              key={day}
-            >
-              {day}
-            </span>
-          ))}
-        </div>
-        <div className="panel-calendar__legend">
-          <span>
-            <i className="is-marked" />
-            有学习记录
-          </span>
-          <span>
-            <i className="is-today" />
-            今天
-          </span>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default function Moments() {
+  const [active, setActive] = useState<(typeof filters)[number]>('全部')
+  const [query, setQuery] = useState('')
   usePageMeta(
     `动态 · ${site.name}`,
-    '狗狗同事们的日常片段：程序汪、社交汪、摸鱼汪、干饭汪、充电汪、巡夜汪与伴读汪。',
+    '开发日志：项目进度、学习笔记与一些慢下来的时刻。',
   )
 
-  const [activeId, setActiveId] = useState<string | null>(null)
-  const active = cats.find((cat) => cat.id === activeId) ?? null
-  const activePanel = active ? panels[active.id] : null
-
-  useEffect(() => {
-    if (!active) return
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActiveId(null)
-    }
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKeyDown)
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previous
-    }
-  }, [active])
+  const keyword = query.trim().toLowerCase()
+  const shown = logs.filter((entry) => {
+    const matchTag = active === '全部' || entry.tag === active
+    const matchQuery =
+      !keyword ||
+      entry.title.toLowerCase().includes(keyword) ||
+      entry.text.toLowerCase().includes(keyword)
+    return matchTag && matchQuery
+  })
 
   return (
     <>
-      <section className="page-head container">
-        <p className="eyebrow">
-          <Paw size={11} />
-          MOMENTS / 狗狗动态
-        </p>
-        <h1>
-          今天也有在
-          <br />
-          <span className="ink-mark">好好生活</span>。
-        </h1>
-        <p className="page-head__lead">
-          代码会报错，需求会改，但狗依然会在下午三点躺平。
-          <br />
-          这里记录七位同事的日常，也记录一些慢下来的时刻。
-        </p>
-      </section>
+      <PageHead
+        index="03"
+        label="MOMENTS / LOG"
+        stamp={`SYNCED ${logs[0].date.replaceAll('.', '-')} ${logs[0].time}`}
+        title={
+          <>
+            把日子拆成
+            <br />
+            一条条<span className="mark">日志。</span>
+          </>
+        }
+        lead={
+          <>
+            代码会报错，需求会改，日子还是要一天天过。
+            <br />
+            这里记录项目进度、学习笔记，和一些慢下来的时刻。
+          </>
+        }
+        meta={[
+          { label: 'ENTRIES', value: `${logs.length} 条` },
+          { label: 'ZONE', value: 'UTC+8' },
+          { label: 'MODE', value: 'APPEND ONLY' },
+        ]}
+      />
 
-      <section className="container moments-strip">
-        <div>
-          <strong>07</strong>
-          <span>位狗同事</span>
-        </div>
-        <div>
-          <strong>24h</strong>
-          <span>轮流营业</span>
-        </div>
-        <div>
-          <strong>12,480</strong>
-          <span>行有效代码</span>
-        </div>
-      </section>
-
-      <section className="container moments-grid">
-        {cats.map((cat, index) => {
-          const panel = panels[cat.id]
-          const isFeature = index === 0
-
-          return (
-            <Reveal
-              key={cat.id}
-              delay={index * 50}
-              className={`moment-cell${isFeature ? ' moment-cell--feature' : ''}`}
-            >
-              <article
-                className={`moment-card${isFeature ? ' moment-card--feature' : ''}`}
-                role="button"
-                tabIndex={0}
-                aria-haspopup="dialog"
-                aria-label={`查看${cat.role} ${cat.name}的${panel.title}`}
-                onClick={() => setActiveId(cat.id)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    setActiveId(cat.id)
-                  }
-                }}
-              >
-                <figure className="moment-card__media">
-                  <img
-                    src={catImage(cat)}
-                    alt={`${cat.role} ${cat.name}：${cat.caption}`}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                  />
-                  <figcaption className="moment-card__role">
-                    <Paw size={12} />
-                    {cat.role}
-                  </figcaption>
-                </figure>
-
-                <div className="moment-card__body">
-                  <div className="moment-card__meta">
-                    <span>{cat.date}</span>
-                    <span>
-                      {cat.name} · {cat.latin}
-                    </span>
-                  </div>
-                  <p className="moment-card__caption">{cat.caption}</p>
-                  <div className="moment-card__traits">
-                    {cat.traits.map((trait) => (
-                      <span key={trait}>{trait}</span>
-                    ))}
-                  </div>
-                  <span className="moment-card__open">
-                    点开看看 · {panel.title}
-                    <ArrowUpRight />
-                  </span>
-                </div>
-              </article>
-            </Reveal>
-          )
-        })}
-      </section>
-
-      <section className="container moments-outro">
+      <section className="log">
         <Reveal>
-          <div className="moments-outro__inner">
-            <div>
-              <p className="eyebrow">STOP AND SNIFF</p>
-              <h2>愿你今天的 bug 少一点，摸鱼的时间多一点。</h2>
-            </div>
-            <Link to="/" className="btn btn--ghost">
-              回到首页
-              <ArrowRight />
-            </Link>
-          </div>
-        </Reveal>
-      </section>
-
-      {active && activePanel && createPortal(
-        <div className="dog-panel" onClick={() => setActiveId(null)}>
-          <div
-            className="dog-panel__card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="dog-panel-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="dog-panel__close"
-              aria-label="关闭"
-              autoFocus
-              onClick={() => setActiveId(null)}
-            >
-              ×
-            </button>
-
-            <figure className="dog-panel__media">
-              <img
-                src={catImage(active)}
-                alt={`${active.role} ${active.name}`}
-                style={{
-                  objectPosition: active.id === 'latte' ? '28% 45%' : 'center 45%',
-                }}
-              />
-              <figcaption className="dog-panel__role">
-                <Paw size={12} />
-                {active.role}
-              </figcaption>
-              <div className="dog-panel__id">
-                <strong>{active.name}</strong>
-                <span>{active.latin}</span>
-              </div>
-            </figure>
-
-            <div className="dog-panel__main">
-              <p className="dog-panel__kicker">
-                {activePanel.kicker} / {active.name.toUpperCase()}
-              </p>
-              <h2 className="dog-panel__title" id="dog-panel-title">
-                {activePanel.title}
-              </h2>
-              <p className="dog-panel__intro">{activePanel.intro}</p>
-
-              <dl className="dog-panel__stats">
-                {activePanel.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt>{stat.label}</dt>
-                    <dd>{stat.value}</dd>
+          <div className="log__now frame">
+            <div className="log__now-main">
+              <p className="label">NOW / CURRENT CONTEXT</p>
+              <dl>
+                {nowRows.map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
                   </div>
                 ))}
               </dl>
-
-              <PanelVisual visual={activePanel.visual} />
-
-              <p className="dog-panel__note">{activePanel.note}</p>
+            </div>
+            <div className="log__now-side">
+              <span>STATUS</span>
+              <strong>BUILDING</strong>
+              <p>大二上 · 2029 届</p>
             </div>
           </div>
-        </div>,
-        document.body,
-      )}
+        </Reveal>
+
+        <div className="log__toolbar">
+          <div className="chips" role="group" aria-label="按类型筛选日志">
+            {filters.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                className={`chip${active === tag ? ' is-active' : ''}`}
+                aria-pressed={active === tag}
+                onClick={() => setActive(tag)}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+          <label className="field log__search">
+            <span className="sr-only">搜索日志</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="SEARCH LOG"
+            />
+          </label>
+        </div>
+
+        {shown.length === 0 ? (
+          <div className="empty">
+            <p className="empty__title">这一段还没有记录。</p>
+            <p>换个筛选条件，或者清空搜索。</p>
+            <button
+              type="button"
+              className="btn btn--small"
+              onClick={() => {
+                setActive('全部')
+                setQuery('')
+              }}
+            >
+              重置
+            </button>
+          </div>
+        ) : (
+          <ol className="log__list">
+            {shown.map((entry, index) => (
+              <Reveal key={entry.id} delay={Math.min(index * 40, 160)}>
+                <li className="log-entry">
+                  <div className="log-entry__time">
+                    <span>{entry.date}</span>
+                    <em>{entry.time}</em>
+                  </div>
+                  <div className="log-entry__body">
+                    <div className="log-entry__head">
+                      <span className="log-entry__tag">{entry.tag}</span>
+                      <h2 className="log-entry__title">{entry.title}</h2>
+                    </div>
+                    <p>{entry.text}</p>
+                  </div>
+                  <span className="log-entry__id">#{entry.id}</span>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        )}
+
+        <p className="log__end">END OF LOG · 未完待续</p>
+      </section>
     </>
   )
 }

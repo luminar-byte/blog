@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
+import PageHead from '../components/PageHead'
 import Reveal from '../components/Reveal'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
-import { catImage, cats } from '../data/cats'
 import { facts, learningPath, skills } from '../data/profile'
 import { site } from '../data/site'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -31,7 +31,11 @@ const principles = [
   },
 ]
 
-const studyCat = cats.find((cat) => cat.id === 'sesame') ?? cats[0]
+const nowItems = [
+  { index: '01', title: '正在学习', text: 'LangChain4j 与 Agent 的工程化落地。' },
+  { index: '02', title: '正在整理', text: 'MySQL 与 Redis 的知识地图，把实践重新串成体系。' },
+  { index: '03', title: '正在打磨', text: '这个博客的排版、动效与交互细节。' },
+]
 
 export default function About() {
   usePageMeta(
@@ -41,237 +45,240 @@ export default function About() {
 
   return (
     <>
-      <section className="page-head container">
-        <p className="eyebrow">
-          <span className="eyebrow__dot" />
-          ABOUT / A LITTLE MORE
-        </p>
-        <h1>
-          把复杂留给系统，
-          <br />
-          把<span className="ink-mark">温柔</span>留给体验。
-        </h1>
-        <p className="page-head__lead">
-          你好，我是 {site.name}。在洛阳读软件工程，
-          <br />
-          这里记录代码、思考，以及一些认真做出来的小东西。
-        </p>
-      </section>
+      <PageHead
+        index="08"
+        label="ABOUT"
+        stamp="DOSSIER / ELIO LI"
+        title={
+          <>
+            把复杂留给系统，
+            <br />
+            把<span className="mark">温柔</span>留给体验。
+          </>
+        }
+        lead={
+          <>
+            你好，我是 {site.name}。在洛阳读软件工程，
+            <br />
+            这里记录代码、思考，以及一些认真做出来的小东西。
+          </>
+        }
+        meta={[
+          { label: 'ROLE', value: site.role },
+          { label: 'YEAR', value: '2029 届' },
+          { label: 'BASE', value: site.location },
+        ]}
+      />
 
-      <section className="container about-facts">
-        {facts.map((fact) => (
-          <div className="about-fact" key={fact.label}>
-            <span>{fact.label}</span>
-            {fact.href ? (
-              <a href={fact.href}>{fact.value}</a>
-            ) : (
-              <strong>{fact.value}</strong>
-            )}
-            <em>{fact.en}</em>
-          </div>
-        ))}
-      </section>
+      <section className="about">
+        <div className="about__profile">
+          <Reveal>
+            <aside className="about__card frame" aria-label="个人档案">
+              <div className="about__card-bar">
+                <span>PROFILE.DAT</span>
+                <span>REV 06</span>
+              </div>
+              <dl className="about__schema">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.en}</dt>
+                    <dd>
+                      {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
+                    </dd>
+                  </div>
+                ))}
+                <div>
+                  <dt>GRADE</dt>
+                  <dd>{site.grade} / 2029 届</dd>
+                </div>
+                <div>
+                  <dt>PERIOD</dt>
+                  <dd>{site.period}</dd>
+                </div>
+              </dl>
+              <div className="about__card-foot">
+                <span>STATUS · OPEN TO INTERNSHIP</span>
+                <span className="dot" />
+              </div>
+            </aside>
+          </Reveal>
 
-      <section className="container about-grid">
-        <Reveal className="about-portrait">
-          <div className="about-portrait__card">
-            <span className="about-portrait__tag">PORTRAIT / 2026</span>
-            <div className="about-portrait__photo">
-              <img
-                src={catImage(studyCat)}
-                alt={`${studyCat.role} ${studyCat.name}：${studyCat.caption}`}
-                loading="lazy"
-              />
-              <span className="about-portrait__badge">SLOW &amp; STEADY</span>
-            </div>
-            <div className="about-portrait__foot">
-              <span>{site.name}</span>
-              <span>{site.role}</span>
-            </div>
+          <div className="about__copy">
+            <Reveal>
+              <p className="about__lead">
+                我是一名全栈开发者，主要精力在后端工程，也喜欢把前端体验打磨到顺手。
+              </p>
+            </Reveal>
+            <Reveal delay={70}>
+              <p>
+                在{site.school}读{site.major}，日常与 Java、Spring Boot、MySQL、Redis
+                打交道，正在学习基于 LangChain4j 的 Agent 开发。比起追新，我更想弄清楚
+                每项技术背后的取舍：它解决了什么问题，又带来了什么代价。
+              </p>
+            </Reveal>
+            <Reveal delay={130}>
+              <p>
+                写博客对我来说不是输出焦虑，而是整理思路。把一件事讲清楚的过程，
+                往往能暴露自己还没想明白的地方。剩下的一点时间，会分给跑步和咖啡。
+              </p>
+            </Reveal>
+            <Reveal delay={190}>
+              <div className="about__actions">
+                <Link to="/resume" className="btn btn--primary">
+                  查看简历
+                  <ArrowUpRight size={13} />
+                </Link>
+                <a className="btn" href={`mailto:${site.email}`}>
+                  写封邮件
+                  <ArrowRight size={13} />
+                </a>
+              </div>
+            </Reveal>
           </div>
+        </div>
+
+        <div className="about__grid">
+          <Reveal>
+            <section className="about__block">
+              <div className="about__block-head">
+                <p className="label">NOW / 最近</p>
+                <span className="about__line" />
+              </div>
+              <div className="about__rows">
+                {nowItems.map((item) => (
+                  <div className="about__row" key={item.index}>
+                    <span className="about__row-index">{item.index}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal delay={90}>
+            <section className="about__block">
+              <div className="about__block-head">
+                <p className="label">PRINCIPLES / 相信的事</p>
+                <span className="about__line" />
+              </div>
+              <div className="about__rows">
+                {principles.map((item) => (
+                  <div className="about__row" key={item.index}>
+                    <span className="about__row-index">{item.index}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        </div>
+
+        <Reveal>
+          <section className="about__stack">
+            <div className="about__block-head">
+              <p className="label">STACK / 工具箱</p>
+              <span className="about__line" />
+            </div>
+            <div className="about__stack-grid">
+              {stackGroups.map((group) => (
+                <div className="about__stack-group" key={group.label}>
+                  <span>{group.label}</span>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
         </Reveal>
 
-        <div className="about-copy">
-          <Reveal>
-            <p className="about-lead">
-              我是一名全栈开发者，主要精力在后端工程，也喜欢把前端体验打磨到顺手。
-            </p>
-          </Reveal>
-          <Reveal delay={80}>
-            <p>
-              在{site.school}读{site.major}，日常与 Java、Spring Boot、MySQL、Redis
-              打交道，正在学习基于 LangChain4j 的 Agent 开发。比起追新，我更想弄清楚
-              每项技术背后的取舍：它解决了什么问题，又带来了什么代价。
-            </p>
-          </Reveal>
-          <Reveal delay={140}>
-            <p>
-              写博客对我来说不是输出焦虑，而是整理思路。把一件事讲清楚的过程，
-              往往能暴露自己还没想明白的地方。剩下的一点时间，会分给狗和咖啡。
-            </p>
-          </Reveal>
+        <Reveal>
+          <section className="about__resume" id="resume">
+            <div className="about__block-head">
+              <p className="label">RESUME / 一页简历</p>
+              <span className="about__line" />
+            </div>
 
-          <Reveal delay={200}>
-            <div className="stack-grid">
-              {stackGroups.map((group) => (
-                <div className="stack-group" key={group.label}>
-                  <span className="stack-group__label">{group.label}</span>
-                  <div className="stack-group__items">
-                    {group.items.map((item) => (
-                      <span key={item}>{item}</span>
+            <div className="about__resume-grid">
+              <div className="about__edu frame">
+                <span className="about__edu-tag">EDUCATION</span>
+                <h3>{site.school}</h3>
+                <p className="about__edu-meta">
+                  {site.major} · 本科 · {site.grade} / {site.location}
+                </p>
+                <p className="about__edu-desc">
+                  主修 Java 后端与计算机基础，把课程项目一路做成可以真正跑起来的系统。
+                  从单体到缓存、消息队列与搜索，再到现在正在尝试的 AI Agent。
+                </p>
+                <div className="about__path">
+                  <span>学习路径</span>
+                  <div>
+                    {learningPath.map((item) => (
+                      <em key={item}>{item}</em>
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+              </div>
 
-      <section className="container about-sections">
-        <Reveal>
-          <div className="about-block">
-            <div className="about-block__head">
-              <p className="eyebrow">NOW / 最近</p>
-              <span className="about-block__line" />
+              <div className="about__skills frame">
+                <span className="about__edu-tag">SKILLS</span>
+                <h3>技能与方向</h3>
+                <p className="about__edu-meta">后端工程 · AI 应用 · 前端体验</p>
+                <div className="about__skill-list">
+                  {skills.map((skill) => (
+                    <div className="about__skill" key={skill.label}>
+                      <div className="about__skill-meta">
+                        <span>{skill.label}</span>
+                        <em>{skill.value}%</em>
+                      </div>
+                      <div
+                        className="about__skill-track"
+                        role="progressbar"
+                        aria-valuenow={skill.value}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={skill.label}
+                      >
+                        <span style={{ width: `${skill.value}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="about__skill-note">自评进度，只代表当前熟练度，不代表终点。</p>
+                <Link to="/resume" className="text-link">
+                  打开完整简历
+                  <ArrowUpRight size={12} />
+                </Link>
+              </div>
             </div>
-            <div className="now-list">
-              <div className="now-item">
-                <span className="now-item__index">01</span>
-                <div>
-                  <h3>正在学习</h3>
-                  <p>LangChain4j 与 Agent 的工程化落地。</p>
-                </div>
-              </div>
-              <div className="now-item">
-                <span className="now-item__index">02</span>
-                <div>
-                  <h3>正在整理</h3>
-                  <p>MySQL 与 Redis 的知识地图，把实践重新串成体系。</p>
-                </div>
-              </div>
-              <div className="now-item">
-                <span className="now-item__index">03</span>
-                <div>
-                  <h3>正在打磨</h3>
-                  <p>这个博客的排版、动效与狗狗同事们的日常。</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          </section>
         </Reveal>
 
-        <Reveal delay={100}>
-          <div className="about-block">
-            <div className="about-block__head">
-              <p className="eyebrow">PRINCIPLES / 相信的事</p>
-              <span className="about-block__line" />
-            </div>
-            <div className="principle-list">
-              {principles.map((principle) => (
-                <div className="principle" key={principle.index}>
-                  <span className="principle__index">{principle.index}</span>
-                  <div>
-                    <h3>{principle.title}</h3>
-                    <p>{principle.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="container about-resume" id="resume">
         <Reveal>
-          <div className="about-block__head">
-            <p className="eyebrow">RESUME / 简历</p>
-            <span className="about-block__line" />
-          </div>
-        </Reveal>
-
-        <div className="resume-grid">
-          <Reveal className="resume-card">
-            <span className="resume-card__tag">EDUCATION</span>
-            <h2>{site.school}</h2>
-            <p className="resume-card__meta">
-              {site.major} · 本科 · {site.grade} / {site.location}
-            </p>
-            <p className="resume-card__desc">
-              主修 Java 后端与计算机基础，把课程项目一路做成可以真正跑起来的系统。
-              从单体到缓存、消息队列与搜索，再到现在正在尝试的 AI Agent。
-            </p>
-
-            <div className="resume-path">
-              <span className="resume-path__label">学习路径</span>
-              <div className="resume-path__items">
-                {learningPath.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="resume-card resume-card--skills" delay={90}>
-            <span className="resume-card__tag">SKILLS</span>
-            <h2>技能与方向</h2>
-            <p className="resume-card__meta">后端工程 · AI 应用 · 前端体验</p>
-
-            <div className="skill-list">
-              {skills.map((skill) => (
-                <div className="skill" key={skill.label}>
-                  <div className="skill__meta">
-                    <span>{skill.label}</span>
-                    <em>{skill.value}%</em>
-                  </div>
-                  <div
-                    className="skill__track"
-                    role="progressbar"
-                    aria-valuenow={skill.value}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={skill.label}
-                  >
-                    <span style={{ width: `${skill.value}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="resume-card__note">自评进度，仅代表当前的熟练度，不代表终点。</p>
-
-            <div className="resume-card__actions">
-              <Link to="/resume" className="btn btn--primary btn--small">
-                查看完整简历
-                <ArrowUpRight />
-              </Link>
-              <a className="text-link" href={`mailto:${site.email}`}>
-                写封邮件
-                <ArrowRight />
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="container about-cta">
-        <Reveal>
-          <div className="about-cta__inner">
+          <section className="about__cta">
             <div>
-              <p className="eyebrow">KEEP EXPLORING</p>
+              <p className="label">KEEP EXPLORING</p>
               <h2>如果你也喜欢做点有趣的东西。</h2>
             </div>
-            <div className="about-cta__actions">
-              <Link to="/moments" className="btn btn--primary">
-                看看狗狗动态
-                <ArrowUpRight />
+            <div className="about__cta-actions">
+              <Link to="/projects" className="btn btn--primary">
+                看看做过的项目
+                <ArrowUpRight size={13} />
               </Link>
               <Link to="/writing" className="text-link">
                 读读文章
-                <ArrowRight />
+                <ArrowRight size={12} />
               </Link>
             </div>
-          </div>
+          </section>
         </Reveal>
       </section>
     </>

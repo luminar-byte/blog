@@ -1,263 +1,225 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import CatCarousel from '../components/CatCarousel'
 import Reveal from '../components/Reveal'
-import { ArrowRight, ArrowUpRight, Paw } from '../components/Icons'
-import { cats, heroCat, catImage } from '../data/cats'
-import { facts, skills } from '../data/profile'
+import { ArrowRight, ArrowUpRight, Refresh } from '../components/Icons'
+import { interviewQuestions } from '../data/interview'
+import { projects } from '../data/projects'
+import { quoteCount, quoteMeta, quotes } from '../data/quotes'
 import { site } from '../data/site'
 import { formatDate, getPosts } from '../lib/posts'
+import { useLocalTime } from '../lib/useLocalTime'
 import { usePageMeta } from '../lib/usePageMeta'
 
-const stack = [
-  'Java',
-  'Spring Boot',
-  'MySQL',
-  'Redis',
-  'RabbitMQ',
-  'LangChain4j',
-  'React',
-  'TypeScript',
-  'Vite',
+const stackGroups = [
+  { label: 'LANG', items: ['Java', 'TypeScript', 'SQL'] },
+  { label: 'BACKEND', items: ['Spring Boot', 'MySQL', 'Redis', 'RabbitMQ'] },
+  { label: 'AI', items: ['LangChain4j', 'RAG', 'SSE'] },
+  { label: 'FRONTEND', items: ['React', 'Vite', 'CSS'] },
 ]
 
-const whispers = [
-  '把日子过成一条慢慢亮的曲线。',
-  '不着急，先把这一行写明白。',
-  '代码会跑通，狗会先睡着。',
-  '今天也留一点空白给自己。',
-  '喜欢的事，值得多一点耐心。',
+const nowItems = [
+  {
+    index: '01',
+    label: '在做',
+    text: 'TraceSage 链路检索与拓扑，把采集到的调用链还原成能读的图。',
+  },
+  {
+    index: '02',
+    label: '在学',
+    text: 'LangChain4j 与 RAG 的工程化落地，重点在切分、召回与引用溯源。',
+  },
+  {
+    index: '03',
+    label: '在读',
+    text: 'MySQL 索引与事务，把零散的笔记重新串成一张能用的知识地图。',
+  },
+]
+
+const entries = [
+  { to: '/moments', index: '03', name: '动态', en: 'LOG', note: '每天一点进度' },
+  { to: '/projects', index: '04', name: '项目', en: 'PROJECTS', note: '四个具体的系统' },
+  { to: '/interview', index: '05', name: '八股', en: 'QA', note: '用自己的话重写' },
+  { to: '/lab', index: '06', name: '实验室', en: 'LAB', note: '会回应你的泡泡' },
+  { to: '/quotes', index: '07', name: '语录', en: 'ORACLE', note: '点一下，神就来了' },
+  { to: '/about', index: '08', name: '关于', en: 'ABOUT', note: '一份简单的档案' },
 ]
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3)
+  const posts = getPosts()
+  const latest = posts.slice(0, 4)
+  const time = useLocalTime()
   usePageMeta(`${site.name} · ${site.tagline}`, site.description)
 
-  const stageRef = useRef<HTMLDivElement>(null)
-  const [whisper, setWhisper] = useState(0)
+  const [quoteIndex, setQuoteIndex] = useState(() =>
+    Math.floor(Math.random() * quotes.length),
+  )
+  const quote = quotes[quoteIndex]
+  const quoteInfo = quoteMeta[quote.author]
 
-  useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(pointer: coarse)').matches
-    ) {
-      return
-    }
+  const stats = useMemo(
+    () => [
+      { value: String(posts.length).padStart(2, '0'), label: '篇文章' },
+      { value: String(quoteCount).padStart(2, '0'), label: '条语录' },
+      { value: String(interviewQuestions.length).padStart(2, '0'), label: '道八股' },
+      { value: String(projects.length).padStart(2, '0'), label: '个项目' },
+    ],
+    [posts.length],
+  )
 
-    let frame = 0
-    const onMove = (event: PointerEvent) => {
-      if (frame) return
-      frame = window.requestAnimationFrame(() => {
-        frame = 0
-        const rect = stage.getBoundingClientRect()
-        const x = (event.clientX - rect.left) / rect.width - 0.5
-        const y = (event.clientY - rect.top) / rect.height - 0.5
-        stage.style.setProperty('--mx', `${(x * 16).toFixed(2)}px`)
-        stage.style.setProperty('--my', `${(y * 14).toFixed(2)}px`)
-      })
-    }
-    const onLeave = () => {
-      stage.style.setProperty('--mx', '0px')
-      stage.style.setProperty('--my', '0px')
-    }
-
-    stage.addEventListener('pointermove', onMove)
-    stage.addEventListener('pointerleave', onLeave)
-    return () => {
-      stage.removeEventListener('pointermove', onMove)
-      stage.removeEventListener('pointerleave', onLeave)
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
+  const nextQuote = () => {
+    setQuoteIndex((current) => {
+      if (quotes.length < 2) return current
+      let next = current
+      while (next === current) next = Math.floor(Math.random() * quotes.length)
+      return next
+    })
+  }
 
   return (
     <>
-      <section className="hero container">
-        <div className="hero__copy">
-          <p className="eyebrow hero-anim" style={{ animationDelay: '60ms' }}>
-            <span className="eyebrow__dot" />
-            SOFTWARE ENGINEERING · DOG PERSON
-          </p>
-
-          <h1 className="hero__title hero-anim" style={{ animationDelay: '140ms' }}>
-            把复杂留给系统，
-            <br />
-            把<span className="ink-mark">柔软</span>留给日常。
-          </h1>
-
-          <p className="hero__lead hero-anim" style={{ animationDelay: '230ms' }}>
-            我是 Elio Li，在洛阳河南科技大学读软件工程专业，目前大二上，目标是成为一名全栈开发工程师。在这里记录代码、学习路线，也养了一群不会掉毛的狗。
-          </p>
-
-          <div className="hero__facts hero-anim" style={{ animationDelay: '300ms' }}>
-            <span>{site.grade}</span>
-            <span>2029 届</span>
-            <span>全栈方向</span>
-          </div>
-
-          <div className="hero__actions hero-anim" style={{ animationDelay: '360ms' }}>
-            <Link to="/writing" className="btn btn--primary">
-              阅读博客
-              <ArrowRight />
-            </Link>
-            <Link to="/about" className="btn btn--ghost">
-              <Paw size={14} />
-              认识一下我
-            </Link>
-            <Link to="/resume" className="text-link hero__resume">
-              查看简历
-              <ArrowUpRight />
-            </Link>
-          </div>
-
-          <p className="hero__scroll hero-anim" style={{ animationDelay: '440ms' }}>
-            <span className="hero__scroll-arrow" aria-hidden="true">
-              ↓
-            </span>
-            向下滑，还有六只狗在等你
-          </p>
-        </div>
-
-        <div className="hero__stage hero-anim" style={{ animationDelay: '300ms' }} ref={stageRef}>
-          <span className="hero-stage__sun" aria-hidden="true" />
-          <figure className="hero-cat">
-            <div className="hero-cat__frame">
-              <img
-                src={catImage(heroCat)}
-                alt={`${heroCat.role} ${heroCat.name}：${heroCat.desc}`}
-                loading="eager"
-              />
-              <span className="hero-cat__grain" aria-hidden="true" />
-            </div>
-            <figcaption className="hero-cat__foot">
-              <span>
-                {heroCat.name}
-                <em>{heroCat.latin}</em>
-              </span>
-              <span>{heroCat.role}</span>
-            </figcaption>
-            <span className="hero-cat__stamp" aria-hidden="true">
-              EST. 2026
-            </span>
-          </figure>
-
-          <figure className="hero-mini" aria-hidden="true">
-            <img src={catImage(cats[2])} alt="" loading="eager" />
-            <figcaption>
-              <span>sunbeam club</span>
-              <em>15:00</em>
-            </figcaption>
-          </figure>
-
-          <span className="hero-chip hero-chip--one">Java</span>
-          <span className="hero-chip hero-chip--four">狗派</span>
-        </div>
-      </section>
-
-      <button
-        type="button"
-        className="daily-note container"
-        onClick={() => setWhisper((index) => (index + 1) % whispers.length)}
-        aria-label="换一句今日随想"
-      >
-        <span className="daily-note__head">
-          <span className="eyebrow">
-            <span className="eyebrow__dot" />
-            今日随想 / DAILY MUSINGS
-          </span>
-          <span className="daily-note__hint">
-            点一下换一句
-            <span className="daily-note__shuffle" aria-hidden="true">
-              ↻
-            </span>
-          </span>
-        </span>
-
-        <span className="daily-note__text" aria-live="polite">
-          <span className="daily-note__whisper" key={whisper}>
-            {whispers[whisper]}
-          </span>
-        </span>
-      </button>
-
-      <div className="marquee" aria-label="常用技术栈">
-        <div className="marquee__track">
-          {[0, 1].map((copy) => (
-            <div className="marquee__group" key={copy} aria-hidden={copy === 1}>
-              {stack.map((item) => (
-                <span className="marquee__item" key={`${copy}-${item}`}>
-                  {item}
-                  <i />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <section className="section container" id="cats">
-        <Reveal>
-          <div className="section-head cat-head">
-            <div>
-              <p className="eyebrow">
-                <Paw size={11} />
-                MEET THE DOGS / 狗狗同事 · FILM 07
-              </p>
-              <h2>
-                汪の日常，<span className="serif">soft hours</span>
-              </h2>
-            </div>
-            <p className="section-head__note">
-              七位不写代码的同事，
-              <br />
-              负责把日子过软一点。
+      <section className="hero">
+        <div className="hero__grid">
+          <div className="hero__copy">
+            <p className="label">
+              <span className="label__dot" />
+              SOFTWARE ENGINEERING / 2029
             </p>
-          </div>
-        </Reveal>
 
-        <Reveal delay={80}>
-          <CatCarousel items={cats} />
-        </Reveal>
+            <h1 className="hero__title">
+              把系统做<span className="mark">稳</span>，
+              <br />
+              把体验做<span className="mark">顺</span>。
+            </h1>
+
+            <p className="hero__lead">
+              我是 {site.name}，{site.school}
+              {site.major} 2029 届，目前{site.grade}。方向是 Java 后端，也把前端体验当作工程的一部分。
+              这里存放写过的文章、做过的系统、背过的八股，和一些朋友留下的语录。
+            </p>
+
+            <div className="hero__actions">
+              <Link to="/writing" className="btn btn--primary">
+                阅读博客
+                <ArrowUpRight size={13} />
+              </Link>
+              <Link to="/quotes" className="btn">
+                打开语录终端
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+
+            <dl className="hero__facts">
+              <div>
+                <dt>BASE</dt>
+                <dd>{site.location} · {site.school}</dd>
+              </div>
+              <div>
+                <dt>FOCUS</dt>
+                <dd>Java 后端 / AI 应用</dd>
+              </div>
+              <div>
+                <dt>STATUS</dt>
+                <dd>
+                  <i className="dot" />
+                  开放实习机会
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside className="console frame" aria-label="个人状态终端">
+            <div className="console__bar">
+              <span>elio@bytebrew</span>
+              <span>~/signal</span>
+              <span className="console__lights" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+            <div className="console__body">
+              <p className="console__line">
+                <span className="console__prompt">$</span> whoami
+              </p>
+              <p className="console__out">elio.li / software engineering student</p>
+
+              <p className="console__line">
+                <span className="console__prompt">$</span> cat focus.txt
+              </p>
+              <p className="console__out">
+                java · spring boot · mysql · redis
+                <br />
+                learning langchain4j / rag
+              </p>
+
+              <p className="console__line">
+                <span className="console__prompt">$</span> ls ./latest
+              </p>
+              <div className="console__files">
+                {latest.slice(0, 3).map((post) => (
+                  <Link key={post.slug} to={`/writing/${post.slug}`} className="console__file">
+                    <span>{post.slug}.md</span>
+                    <em>{formatDate(post.date)}</em>
+                  </Link>
+                ))}
+              </div>
+
+              <p className="console__line">
+                <span className="console__prompt">$</span>
+                <span className="console__caret" aria-hidden="true" />
+              </p>
+            </div>
+            <div className="console__foot">
+              <span>LOCAL {time || '--:--'}</span>
+              <span>UTC+8</span>
+              <span>SESSION 01</span>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <section className="section container">
+      <section className="stats-band">
+        {stats.map((stat) => (
+          <div className="stats-band__cell" key={stat.label}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+        <div className="stats-band__cell stats-band__cell--note">
+          <span className="label">SINCE 2026 · STILL BUILDING</span>
+        </div>
+      </section>
+
+      <section className="sec">
         <Reveal>
-          <div className="section-head">
+          <div className="sec__head">
             <div>
-              <p className="eyebrow">
-                <span className="eyebrow__dot" />
-                LATEST WRITING
+              <p className="label">
+                <span className="label__dot" />
+                LATEST / 最近更新
               </p>
-              <h2>
-                最近写下的<span className="serif"> words</span>
-              </h2>
+              <h2 className="sec__title">最近写下的字</h2>
             </div>
             <Link to="/writing" className="text-link">
-              全部文章
-              <ArrowUpRight />
+              全部 {posts.length} 篇
+              <ArrowUpRight size={12} />
             </Link>
           </div>
         </Reveal>
 
-        <div className="home-posts">
-          {posts.map((post, index) => (
-            <Reveal key={post.slug} delay={index * 70}>
-              <Link to={`/writing/${post.slug}`} className="home-post">
-                <span className="home-post__index">
-                  {String(index + 1).padStart(2, '0')}
+        <div className="latest">
+          {latest.map((post, index) => (
+            <Reveal key={post.slug} delay={index * 50}>
+              <Link to={`/writing/${post.slug}`} className="latest__row">
+                <span className="latest__index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="latest__date">{formatDate(post.date)}</span>
+                <span className="latest__main">
+                  <span className="latest__title">{post.title}</span>
+                  <span className="latest__desc">{post.description}</span>
                 </span>
-                <span className="home-post__body">
-                  <span className="home-post__meta">
-                    <span>{formatDate(post.date)}</span>
-                    <span>{post.tags.slice(0, 2).join(' · ')}</span>
-                  </span>
-                  <span className="home-post__title">{post.title}</span>
-                  <span className="home-post__desc">{post.description}</span>
-                </span>
-                <span className="home-post__arrow" aria-hidden="true">
-                  <ArrowUpRight />
+                <span className="latest__tag">{post.tags[0] ?? 'NOTE'}</span>
+                <span className="latest__arrow" aria-hidden="true">
+                  <ArrowUpRight size={14} />
                 </span>
               </Link>
             </Reveal>
@@ -265,133 +227,121 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section container" id="me">
-        <Reveal>
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">
-                <span className="eyebrow__dot" />
-                ME / 关于我
-              </p>
-              <h2>
-                一个正在长大的<span className="serif"> developer</span>
-              </h2>
-            </div>
-            <Link to="/about" className="text-link">
-              完整的关于页
-              <ArrowUpRight />
-            </Link>
-          </div>
-        </Reveal>
-
-        <div className="me-block">
-          <Reveal className="me-card">
-            <div className="me-card__head">
-              <span className="me-card__avatar" aria-hidden="true">
-                E.
-              </span>
-              <div>
-                <h3>{site.name}</h3>
-                <p>{site.role}</p>
-              </div>
-            </div>
-
-            <p className="me-card__intro">
-              在后端工程里练习把问题想清楚，也在前端体验里练习把细节做顺手。
-              目前正在学习 LangChain4j，想把模型能力接进真实的业务链路。
-            </p>
-
-            <dl className="me-facts">
-              {facts.map((fact) => (
-                <div className="me-fact" key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>
-                    {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
-                  </dd>
+      <section className="sec">
+        <div className="home-split">
+          <Reveal className="home-split__col">
+            <p className="label">NOW / 正在发生</p>
+            <h2 className="sec__title">这段时间的三件事</h2>
+            <div className="now-list">
+              {nowItems.map((item) => (
+                <div className="now-item" key={item.index}>
+                  <span className="now-item__index">{item.index}</span>
+                  <div>
+                    <span className="now-item__label">{item.label}</span>
+                    <p>{item.text}</p>
+                  </div>
                 </div>
               ))}
-            </dl>
-
-            <div className="me-card__actions">
-              <Link to="/resume" className="btn btn--primary btn--small">
-                查看简历
-                <ArrowUpRight />
-              </Link>
-              <a href={`mailto:${site.email}`} className="text-link">
-                写封邮件
-                <ArrowRight />
-              </a>
             </div>
+            <Link to="/moments" className="text-link">
+              看完整动态
+              <ArrowRight size={12} />
+            </Link>
           </Reveal>
 
-          <Reveal className="me-skills" delay={110}>
-            <div className="me-skills__head">
-              <span className="eyebrow">SKILLS / 技能进度</span>
-              <em>持续更新</em>
+          <Reveal className="home-split__col" delay={90}>
+            <div className="quote-mini frame">
+              <div className="quote-mini__bar">
+                <span>quote --random</span>
+                <button type="button" className="quote-mini__btn" onClick={nextQuote}>
+                  <Refresh size={12} />
+                  换一条
+                </button>
+              </div>
+              <div className="quote-mini__body">
+                <span className="quote-mini__index">
+                  NO.{String(quoteIndex + 1).padStart(3, '0')} · {quoteInfo.en}
+                </span>
+                <p className="quote-mini__text" key={quote.id}>
+                  「{quote.text}」
+                </p>
+                <span className="quote-mini__author">
+                  —— {quote.author} / {quoteInfo.source}
+                </span>
+              </div>
+              <div className="quote-mini__foot">
+                <Link to="/quotes" className="text-link">
+                  进入语录终端
+                  <ArrowUpRight size={12} />
+                </Link>
+                <span className="quote-mini__count">{quoteCount} QUOTES LOADED</span>
+              </div>
             </div>
-
-            <div className="skill-list">
-              {skills.map((skill) => (
-                <div className="skill" key={skill.label}>
-                  <div className="skill__meta">
-                    <span>{skill.label}</span>
-                    <em>{skill.value}%</em>
-                  </div>
-                  <div
-                    className="skill__track"
-                    role="progressbar"
-                    aria-valuenow={skill.value}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={skill.label}
-                  >
-                    <span style={{ width: `${skill.value}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="me-skills__note">
-              自评进度，不代表终点。比起数字，更在意每一层是否真的理解了。
-            </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="section container">
+      <section className="sec">
         <Reveal>
-          <Link to="/lab" className="lab-teaser">
-            <span className="lab-teaser__glow" aria-hidden="true" />
-            <span className="lab-teaser__bubbles" aria-hidden="true">
-              <i className="lab-bubble lab-bubble--a" />
-              <i className="lab-bubble lab-bubble--b" />
-              <i className="lab-bubble lab-bubble--c" />
-              <i className="lab-bubble lab-bubble--d" />
-              <i className="lab-bubble lab-bubble--e" />
-            </span>
-
-            <span className="lab-teaser__copy">
-              <span className="eyebrow">
-                <span className="eyebrow__dot" />
-                INTERACTIVE EXPERIMENT
-              </span>
-              <span className="lab-teaser__title">泡泡实验室</span>
-              <span className="lab-teaser__desc">
-                一片会回应你的小空间。移动鼠标，泡泡会轻轻躲开；
-                点开大泡泡，还有三款两分钟的小游戏。
-              </span>
-              <span className="btn btn--primary lab-teaser__cta">
-                进去玩一会儿
-                <ArrowUpRight />
-              </span>
-            </span>
-
-            <span className="lab-teaser__play" aria-hidden="true">
-              <span className="lab-teaser__play-ring" />
-              <span className="lab-teaser__play-text">PLAY</span>
-            </span>
-          </Link>
+          <div className="sec__head">
+            <div>
+              <p className="label">
+                <span className="label__dot" />
+                TOOLKIT / 常用的工具
+              </p>
+              <h2 className="sec__title">手边这套东西</h2>
+            </div>
+            <span className="sec__note">NO FRAMEWORK HYPE</span>
+          </div>
         </Reveal>
+
+        <div className="toolkit">
+          {stackGroups.map((group, index) => (
+            <Reveal key={group.label} delay={index * 60}>
+              <div className="toolkit__group">
+                <span className="toolkit__label">{group.label}</span>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="sec">
+        <Reveal>
+          <div className="sec__head">
+            <div>
+              <p className="label">
+                <span className="label__dot" />
+                INDEX / 站点索引
+              </p>
+              <h2 className="sec__title">还有这些可以逛</h2>
+            </div>
+            <span className="sec__note">PICK A DOOR</span>
+          </div>
+        </Reveal>
+
+        <div className="index-grid">
+          {entries.map((item, index) => (
+            <Reveal key={item.to} delay={index * 45}>
+              <Link to={item.to} className="index-card">
+                <span className="index-card__top">
+                  <span className="index-card__index">{item.index}</span>
+                  <span className="index-card__en">{item.en}</span>
+                </span>
+                <span className="index-card__name">{item.name}</span>
+                <span className="index-card__note">{item.note}</span>
+                <span className="index-card__arrow" aria-hidden="true">
+                  <ArrowUpRight size={14} />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </section>
     </>
   )

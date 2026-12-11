@@ -37,39 +37,29 @@ export default function App() {
 
   return (
     <>
-      <div className="ambient" aria-hidden="true">
-        <span className="ambient__glow ambient__glow--one" />
-        <span className="ambient__glow ambient__glow--two" />
-        <span className="ambient__glow ambient__glow--three" />
-        <span className="ambient__glow ambient__glow--four" />
-        <span className="ambient__silk ambient__silk--one" />
-        <span className="ambient__silk ambient__silk--two" />
-        <span className="ambient__streak ambient__streak--one" />
-        <span className="ambient__streak ambient__streak--two" />
-        <span className="ambient__streak ambient__streak--three" />
-        <span className="ambient__streak ambient__streak--four" />
-      </div>
       <ScrollManager />
       <a className="skip-link" href="#main">
         跳到主要内容
       </a>
       <Nav />
-      <main id="main" className="page" key={location.pathname}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/writing" element={<Writing />} />
-          <Route path="/writing/:slug" element={<PostPage />} />
-          <Route path="/moments" element={<Moments />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/interview" element={<Interview />} />
-          <Route path="/lab" element={<Lab />} />
-          <Route path="/quotes" element={<Quotes />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
+      <div className="shell">
+        <main id="main" className="page" key={location.pathname}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/writing" element={<Writing />} />
+            <Route path="/writing/:slug" element={<PostPage />} />
+            <Route path="/moments" element={<Moments />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/interview" element={<Interview />} />
+            <Route path="/lab" element={<Lab />} />
+            <Route path="/quotes" element={<Quotes />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/resume" element={<Resume />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </>
   )
 }

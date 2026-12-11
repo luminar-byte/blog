@@ -120,25 +120,6 @@ export function ChevronDown({ size = 12, className }: IconProps) {
   )
 }
 
-export function Paw({ size = 16, className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <ellipse cx="12" cy="15.6" rx="5.2" ry="4.2" />
-      <ellipse cx="5.4" cy="9.6" rx="1.9" ry="2.4" />
-      <ellipse cx="9.6" cy="6.9" rx="1.9" ry="2.4" />
-      <ellipse cx="14.4" cy="6.9" rx="1.9" ry="2.4" />
-      <ellipse cx="18.6" cy="9.6" rx="1.9" ry="2.4" />
-    </svg>
-  )
-}
-
 export function Menu({ size = 20, className }: IconProps) {
   return (
     <svg

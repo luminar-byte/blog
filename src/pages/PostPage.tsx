@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
-import { formatDateCN, getPost, getPosts } from '../lib/posts'
+import { formatDate, formatDateCN, getPost, getPosts } from '../lib/posts'
 import { usePageMeta } from '../lib/usePageMeta'
 import NotFound from './NotFound'
 
@@ -63,35 +63,28 @@ export default function PostPage() {
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
 
-      <article className="post container">
+      <article className="post">
         <Link to="/writing" className="back-link">
-          <ArrowRight className="icon-flip" />
-          全部文章
+          <ArrowRight className="icon-flip" size={13} />
+          WRITING / 全部文章
         </Link>
 
-        <header className="post-head">
-          <div className="post-head__grid">
-            <div>
-              <div className="post-tags">
-                {post.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-              <h1>{post.title}</h1>
-              <p className="post-head__desc">{post.description}</p>
-              <div className="post-meta">
-                <span>{formatDateCN(post.date)}</span>
-                <i />
-                <span>{post.readingMinutes} 分钟阅读</span>
-              </div>
-            </div>
-            <div className="post-head__art" aria-hidden="true">
-              <span className="post-head__art-orbit" />
-              <span className="post-head__art-orbit post-head__art-orbit--inner" />
-              <span className="post-head__art-index">
-                No.{String(index + 1).padStart(2, '0')}
-              </span>
-            </div>
+        <header className="post__head">
+          <div className="post__tags">
+            {post.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+          <h1 className="post__title">{post.title}</h1>
+          <p className="post__desc">{post.description}</p>
+          <div className="post__meta">
+            <span>{formatDateCN(post.date)}</span>
+            <i />
+            <span>{post.readingMinutes} MIN READ</span>
+            <i />
+            <span>ENTRY {String(index + 1).padStart(2, '0')} / {String(posts.length).padStart(2, '0')}</span>
+            <i />
+            <span>{formatDate(post.date)}</span>
           </div>
         </header>
 
@@ -100,7 +93,7 @@ export default function PostPage() {
 
           {post.toc.length > 0 ? (
             <aside className="post-toc">
-              <p className="eyebrow">ON THIS PAGE</p>
+              <p className="label">ON THIS PAGE</p>
               <nav aria-label="文章目录">
                 {post.toc.map((item) => (
                   <a
@@ -113,7 +106,6 @@ export default function PostPage() {
                   </a>
                 ))}
               </nav>
-              <span className="post-toc__line" aria-hidden="true" />
             </aside>
           ) : null}
         </div>
@@ -125,28 +117,36 @@ export default function PostPage() {
             {newer ? (
               <Link to={`/writing/${newer.slug}`} className="post-nav__card">
                 <span className="post-nav__label">
-                  <ArrowRight className="icon-flip" />
-                  上一篇
+                  <ArrowRight className="icon-flip" size={11} />
+                  PREV
                 </span>
                 <span className="post-nav__title">{newer.title}</span>
               </Link>
             ) : (
-              <span />
+              <span className="post-nav__card">
+                <span className="post-nav__label">START OF LOG</span>
+                <span className="post-nav__title">已经是最早一篇</span>
+              </span>
             )}
             {older ? (
               <Link to={`/writing/${older.slug}`} className="post-nav__card post-nav__card--next">
                 <span className="post-nav__label">
-                  下一篇
-                  <ArrowRight />
+                  NEXT
+                  <ArrowRight size={11} />
                 </span>
                 <span className="post-nav__title">{older.title}</span>
               </Link>
-            ) : null}
+            ) : (
+              <span className="post-nav__card post-nav__card--next">
+                <span className="post-nav__label">LATEST</span>
+                <span className="post-nav__title">已经是最新一篇</span>
+              </span>
+            )}
           </div>
 
           <Link to="/writing" className="text-link post-foot__back">
             回到全部文章
-            <ArrowUpRight />
+            <ArrowUpRight size={12} />
           </Link>
         </footer>
       </article>

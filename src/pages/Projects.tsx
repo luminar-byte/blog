@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PageHead from '../components/PageHead'
 import Reveal from '../components/Reveal'
 import { projects } from '../data/projects'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -9,78 +10,96 @@ export default function Projects() {
 
   return (
     <>
-      <section className="page-head container">
-        <p className="eyebrow">
-          <span className="eyebrow__dot" />
-          PROJECTS / SELECTED WORK
-        </p>
-        <h1>
-          做一些具体的事，
-          <br />
-          并把它<span className="ink-mark">做好。</span>
-        </h1>
-        <p className="page-head__lead">
-          我相信工程能力长在真实的约束里。
-          <br />
-          这些项目记录了我对性能、数据与体验的取舍。
-        </p>
-      </section>
+      <PageHead
+        index="04"
+        label="PROJECTS"
+        stamp="SELECTED WORK / 2026"
+        title={
+          <>
+            做一些具体的事，
+            <br />
+            并把它<span className="mark">做好。</span>
+          </>
+        }
+        lead={
+          <>
+            我相信工程能力长在真实的约束里。
+            <br />
+            这些项目记录了我对性能、数据与体验的取舍。
+          </>
+        }
+        meta={[
+          { label: 'TOTAL', value: `${projects.length} 个` },
+          { label: 'SHIPPED', value: `${projects.filter((p) => p.status === '已完成').length} 个` },
+          { label: 'STACK', value: 'JAVA / REACT' },
+        ]}
+      />
 
-      <section className="container projects">
+      <section className="projects">
+        <div className="projects__head">
+          <span>INDEX</span>
+          <span>PROJECT</span>
+          <span>YEAR / STATUS</span>
+          <span />
+        </div>
+
         {projects.map((project, index) => {
           const open = openId === project.id
           return (
             <Reveal key={project.id} delay={index * 50}>
-              <article className={`project project--${project.tone}${open ? ' is-open' : ''}`}>
+              <article className={`proj${open ? ' is-open' : ''}`}>
                 <button
                   type="button"
-                  className="project__head"
+                  className="proj__head"
                   aria-expanded={open}
                   aria-controls={`project-detail-${project.id}`}
                   onClick={() => setOpenId(open ? null : project.id)}
                 >
-                  <span className="project__index">{project.index}</span>
+                  <span className="proj__index">{project.index}</span>
 
-                  <span className="project__main">
-                    <span className="project__latin">{project.latin}</span>
-                    <span className="project__title-row">
-                      <span className="project__name">{project.name}</span>
-                      <span className="project__status">{project.status}</span>
-                    </span>
-                    <span className="project__summary">{project.summary}</span>
-                    <span className="project__tags">
+                  <span className="proj__main">
+                    <span className="proj__latin">{project.latin}</span>
+                    <span className="proj__name">{project.name}</span>
+                    <span className="proj__summary">{project.summary}</span>
+                    <span className="proj__tags">
                       {project.tags.map((tag) => (
                         <span key={tag}>{tag}</span>
                       ))}
                     </span>
                   </span>
 
-                  <span className="project__thumb" aria-hidden="true">
-                    <span className="project__thumb-ring" />
-                    <span className="project__thumb-mark">{project.index}</span>
+                  <span className="proj__meta">
+                    <span className="proj__year">{project.year}</span>
+                    <span
+                      className={`proj__status${project.status === '已完成' ? ' is-done' : ''}`}
+                    >
+                      {project.status}
+                    </span>
                   </span>
 
-                  <span className="project__toggle" aria-hidden="true">
+                  <span className="proj__toggle" aria-hidden="true">
                     <i />
                     <i />
                   </span>
                 </button>
 
                 <div
-                  className="project__detail"
+                  className="proj__detail"
                   id={`project-detail-${project.id}`}
                   style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
                 >
-                  <div className="project__detail-inner">
-                    <div className="project__details">
+                  <div className="proj__detail-inner">
+                    <div className="proj__items">
                       {project.details.map((detail) => (
-                        <div className="project__detail-item" key={detail.label}>
+                        <div className="proj__item" key={detail.label}>
                           <span>{detail.label}</span>
                           <p>{detail.text}</p>
                         </div>
                       ))}
                     </div>
-                    <div className="project__year">YEAR / {project.year}</div>
+                    <span className="proj__stamp">
+                      {project.latin.split(' / ')[0]} · {project.year}
+                    </span>
                   </div>
                 </div>
               </article>
@@ -88,7 +107,7 @@ export default function Projects() {
           )
         })}
 
-        <p className="projects__note">更多实验，正在路上。</p>
+        <p className="projects__note">MORE EXPERIMENTS IN PROGRESS / 更多实验，正在路上。</p>
       </section>
     </>
   )

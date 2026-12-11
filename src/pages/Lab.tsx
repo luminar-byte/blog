@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PageHead from '../components/PageHead'
 import Reveal from '../components/Reveal'
 import { Play, Refresh } from '../components/Icons'
 import BubbleField from '../lab/BubbleField'
@@ -20,39 +21,52 @@ export default function Lab() {
 
   return (
     <>
-      <section className="page-head container lab-head">
-        <p className="eyebrow">
-          <span className="eyebrow__dot" />
-          INTERACTIVE PLAYGROUND / 01
-        </p>
-        <h1>
-          泡泡<span className="ink-mark">实验室</span>
-        </h1>
-        <p className="page-head__lead">
-          一片会回应你的小空间。移动鼠标，泡泡会轻轻躲开；
-          <br />
-          点开大泡泡玩游戏，点开星象泡泡，抽一张今天的签。
-        </p>
-        <div className="lab-head__row">
-          <button
-            type="button"
-            className="btn btn--ghost btn--small"
-            onClick={() => setFieldKey((value) => value + 1)}
-          >
-            <Refresh />
-            重新排列
-          </button>
-          <span className="lab-head__hint">轻推 · 点击 · 放松</span>
-        </div>
-      </section>
+      <PageHead
+        index="06"
+        label="LAB / PLAYGROUND"
+        stamp="INTERACTIVE / 01"
+        title={
+          <>
+            泡泡<span className="mark">实验室</span>
+          </>
+        }
+        lead={
+          <>
+            一片会回应你的小空间。移动鼠标，泡泡会轻轻躲开；
+            <br />
+            点开大泡泡玩游戏，点开星象泡泡，抽一张今天的签。
+          </>
+        }
+        meta={[
+          { label: 'NODES', value: '16' },
+          { label: 'GAMES', value: '3' },
+          { label: 'ORACLE', value: '4' },
+        ]}
+      />
 
-      <section className="container lab-stage">
+      <section className="lab-stage">
+        <div className="lab-stage__bar">
+          <span>FIELD / BUBBLE PHYSICS</span>
+          <div>
+            <button
+              type="button"
+              className="btn btn--small"
+              onClick={() => setFieldKey((value) => value + 1)}
+            >
+              <Refresh size={12} />
+              重新排列
+            </button>
+            <span className="lab-stage__hint">轻推 · 点击 · 放松</span>
+          </div>
+        </div>
+
         <BubbleField
           key={fieldKey}
           paused={game !== null || mystic !== null}
           onOpenGame={(next) => setGame(next)}
           onOpenMystic={(next) => setMystic(next)}
         />
+
         <div className="lab-legend">
           <span>
             <i className="lab-legend__dot lab-legend__dot--game" />
@@ -85,16 +99,14 @@ export default function Lab() {
         </div>
       </section>
 
-      <section className="container lab-games">
-        <div className="section-head">
+      <section className="lab-games">
+        <div className="sec__head">
           <div>
-            <p className="eyebrow">
-              <span className="eyebrow__dot" />
+            <p className="label">
+              <span className="label__dot" />
               MINI GAMES
             </p>
-            <h2>
-              选一个<span className="ink-mark">小游戏</span>
-            </h2>
+            <h2 className="sec__title">选一个小游戏</h2>
           </div>
           <span className="lab-games__note">每局不超过两分钟</span>
         </div>
@@ -103,7 +115,7 @@ export default function Lab() {
           {(Object.keys(GAMES) as GameId[]).map((id, index) => {
             const meta = GAMES[id]
             return (
-              <Reveal key={id} delay={index * 70}>
+              <Reveal key={id} delay={index * 60}>
                 <button type="button" className="game-card" onClick={() => setGame(id)}>
                   <span className="game-card__top">
                     <span className="game-card__index">0{index + 1}</span>

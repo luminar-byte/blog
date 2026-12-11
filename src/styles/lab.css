@@ -22,11 +22,11 @@
   position: relative;
   height: clamp(520px, 66vh, 660px);
   overflow: hidden;
-  border: 1px solid rgba(148, 197, 255, 0.16);
+  border: 1px solid rgba(236, 238, 233, 0.16);
   border-radius: 36px;
   background:
-    radial-gradient(58rem 38rem at 18% -4%, rgba(56, 189, 248, 0.14), transparent 60%),
-    linear-gradient(135deg, #0a1424 0%, #0c1526 48%, #101228 100%);
+    radial-gradient(58rem 38rem at 18% -4%, rgba(200, 242, 79, 0.028), transparent 64%),
+    linear-gradient(135deg, #0b0e0e 0%, #0e1211 48%, #0b0e0e 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 40px 80px -70px rgba(0, 0, 0, 0.75);
@@ -59,7 +59,7 @@
   left: -8%;
   width: 46%;
   aspect-ratio: 1;
-  background: rgba(56, 189, 248, 0.2);
+  background: rgba(200, 242, 79, 0.035);
 }
 
 .bubble-field__glow--two {
@@ -67,7 +67,7 @@
   bottom: -22%;
   width: 48%;
   aspect-ratio: 1;
-  background: rgba(167, 139, 250, 0.16);
+  background: rgba(236, 238, 233, 0.05);
 }
 
 .bubble-field__caption {
@@ -78,7 +78,7 @@
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.16em;
-  color: rgba(148, 197, 255, 0.5);
+  color: rgba(236, 238, 233, 0.5);
   pointer-events: none;
 }
 
@@ -142,7 +142,7 @@
   width: 100%;
   height: 100%;
   gap: 2px;
-  border: 1px solid rgba(165, 243, 252, 0.35);
+  border: 1px solid rgba(220, 255, 116, 0.35);
   border-radius: 50%;
   background:
     radial-gradient(circle at 30% 21%, rgba(255, 255, 255, 0.85) 0 3%, rgba(255, 255, 255, 0.5) 10%, rgba(255, 255, 255, 0.14) 26%, transparent 48%),
@@ -152,11 +152,11 @@
     linear-gradient(150deg, var(--c1), var(--c2) 58%, var(--c3));
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.7),
-    inset -14px -18px 32px rgba(4, 20, 36, 0.28),
+    inset -14px -18px 32px rgba(0, 0, 0, 0.28),
     inset 10px 12px 26px rgba(255, 255, 255, 0.38),
     inset 0 0 0 1px rgba(255, 255, 255, 0.16),
     0 34px 54px -28px rgba(0, 0, 0, 0.7);
-  color: #062230;
+  color: #0b0e04;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--bubble-scale, 1));
   transform-style: preserve-3d;
   will-change: transform;
@@ -174,7 +174,7 @@
   border-radius: 50%;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.24),
-    inset -8px -12px 22px rgba(4, 20, 36, 0.16),
+    inset -8px -12px 22px rgba(0, 0, 0, 0.16),
     inset 8px 10px 20px rgba(255, 255, 255, 0.18);
   pointer-events: none;
   transform: translateZ(1px);
@@ -201,13 +201,13 @@
 }
 
 .bubble--game .bubble__inner {
-  border-color: rgba(165, 243, 252, 0.55);
+  border-color: rgba(220, 255, 116, 0.55);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.7),
-    inset -14px -18px 30px rgba(4, 20, 36, 0.28),
+    inset -14px -18px 30px rgba(0, 0, 0, 0.28),
     inset 10px 12px 26px rgba(255, 255, 255, 0.45),
-    0 0 0 8px rgba(103, 232, 249, 0.1),
-    0 0 0 9px rgba(103, 232, 249, 0.26),
+    0 0 0 8px rgba(200, 242, 79, 0.1),
+    0 0 0 9px rgba(200, 242, 79, 0.26),
     0 34px 54px -26px rgba(0, 0, 0, 0.7);
 }
 
@@ -215,7 +215,7 @@
   content: "";
   position: absolute;
   inset: -9px;
-  border: 1px dashed rgba(148, 197, 255, 0.4);
+  border: 1px dashed rgba(236, 238, 233, 0.4);
   border-radius: 50%;
   pointer-events: none;
   animation: orbit-spin 44s linear infinite;
@@ -239,7 +239,7 @@
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.04em;
-  color: #062230;
+  color: #0b0e04;
 }
 
 .bubble--game .bubble__glyph {
@@ -370,13 +370,13 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #a5f3fc, #38bdf8);
+  background: linear-gradient(145deg, #dcff74, #c8f24f);
 }
 
 .lab-legend__dot--game {
   width: 9px;
   height: 9px;
-  background: linear-gradient(145deg, #c4b5fd, #a78bfa);
+  background: linear-gradient(145deg, #ecedea, #c8f24f);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
@@ -703,14 +703,14 @@
 }
 
 .memory-card__back {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-2);
   background:
-    radial-gradient(circle at 30% 24%, rgba(148, 197, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 30% 24%, rgba(236, 238, 233, 0.10), transparent 45%),
     linear-gradient(145deg, var(--surface-2), var(--surface));
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 18px;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .memory-card:hover .memory-card__back {
@@ -718,8 +718,9 @@
 }
 
 .memory-card__front {
-  border: 1px solid rgba(148, 197, 255, 0.16);
-  background: linear-gradient(145deg, #14203a, #0f172a);
+  border: 1px solid rgba(236, 238, 233, 0.16);
+  background: linear-gradient(145deg, #18201a, #101613);
+  color: var(--accent);
   font-size: clamp(20px, 4vw, 27px);
   transform: rotateY(180deg);
 }
@@ -868,12 +869,12 @@
 
 .reaction-stage.is-ready {
   border-color: transparent;
-  background: radial-gradient(circle at 32% 24%, #d8fbff, #67e8f9 58%, #38bdf8);
+  background: radial-gradient(circle at 32% 24%, #d8fbff, #c8f24f 58%, #c8f24f);
   color: #04121a;
   transform: scale(1.03);
   box-shadow:
-    0 0 0 12px rgba(103, 232, 249, 0.12),
-    0 24px 50px -30px rgba(56, 189, 248, 0.5);
+    0 0 0 12px rgba(200, 242, 79, 0.12),
+    0 24px 50px -30px rgba(200, 242, 79, 0.5);
 }
 
 .reaction-stage.is-early {
@@ -1084,7 +1085,7 @@
   position: absolute;
   inset: -13px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(103, 232, 249, 0.42), transparent 68%);
+  background: radial-gradient(circle, rgba(200, 242, 79, 0.42), transparent 68%);
   filter: blur(6px);
   opacity: 0.7;
   pointer-events: none;
@@ -1092,29 +1093,29 @@
 }
 
 .bubble--mystic .bubble__inner {
-  border-color: rgba(165, 243, 252, 0.8);
+  border-color: rgba(220, 255, 116, 0.8);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.7),
-    inset -14px -18px 30px rgba(4, 20, 36, 0.24),
+    inset -14px -18px 30px rgba(0, 0, 0, 0.24),
     inset 10px 12px 26px rgba(255, 255, 255, 0.48),
-    0 0 0 1px rgba(103, 232, 249, 0.55),
-    0 0 0 8px rgba(103, 232, 249, 0.12),
+    0 0 0 1px rgba(200, 242, 79, 0.55),
+    0 0 0 8px rgba(200, 242, 79, 0.12),
     0 34px 54px -26px rgba(0, 0, 0, 0.7);
 }
 
 .bubble--mystic .bubble__glyph {
-  color: #062230;
+  color: #0b0e04;
 }
 
 .bubble__badge--mystic {
-  background: linear-gradient(140deg, rgba(207, 250, 254, 0.92), rgba(103, 232, 249, 0.85));
-  color: #062230;
+  background: linear-gradient(140deg, rgba(207, 250, 254, 0.92), rgba(200, 242, 79, 0.85));
+  color: #0b0e04;
   box-shadow: 0 1px 2px rgba(4, 24, 36, 0.24);
 }
 
 .lab-legend__dot--mystic {
   background: linear-gradient(145deg, #cffafe, #22d3ee);
-  box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.16);
+  box-shadow: 0 0 0 2px rgba(200, 242, 79, 0.16);
 }
 
 .lab-oracle {
@@ -1485,7 +1486,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(148, 197, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(236, 238, 233, 0.24);
 }
 
 .zodiac-card__tokens {
@@ -1510,8 +1511,8 @@
 }
 
 .zodiac-card__tokens .is-ji {
-  border-color: rgba(103, 232, 249, 0.3);
-  background: rgba(103, 232, 249, 0.08);
+  border-color: rgba(200, 242, 79, 0.3);
+  background: rgba(200, 242, 79, 0.08);
   color: var(--copper);
 }
 
@@ -1600,8 +1601,8 @@
 }
 
 .almanac-tokens.is-ji span {
-  border-color: rgba(103, 232, 249, 0.28);
-  background: rgba(103, 232, 249, 0.07);
+  border-color: rgba(200, 242, 79, 0.28);
+  background: rgba(200, 242, 79, 0.035);
   color: var(--copper);
 }
 
@@ -1838,14 +1839,14 @@
 }
 
 .tarot-card__back {
-  border: 1px solid rgba(148, 197, 255, 0.24);
+  border: 1px solid rgba(236, 238, 233, 0.24);
   background:
-    radial-gradient(circle at 32% 22%, rgba(103, 232, 249, 0.16), transparent 46%),
+    radial-gradient(circle at 32% 22%, rgba(200, 242, 79, 0.16), transparent 46%),
     linear-gradient(155deg, #16233d, #101a2e 58%, #0c1424);
   box-shadow:
-    inset 0 0 0 5px rgba(148, 197, 255, 0.08),
+    inset 0 0 0 5px rgba(236, 238, 233, 0.08),
     0 18px 32px -26px rgba(0, 0, 0, 0.75);
-  color: rgba(165, 243, 252, 0.75);
+  color: rgba(220, 255, 116, 0.75);
   transition: box-shadow 0.35s ease;
 }
 
@@ -1865,7 +1866,7 @@
 
 .tarot-card:hover .tarot-card__back {
   box-shadow:
-    inset 0 0 0 5px rgba(148, 197, 255, 0.14),
+    inset 0 0 0 5px rgba(236, 238, 233, 0.14),
     0 22px 38px -24px rgba(0, 0, 0, 0.85);
 }
 
@@ -2215,5 +2216,148 @@
   .tarot-card__inner,
   .reaction-round__track i {
     transition: none;
+  }
+}
+/* ============================================================
+   鏂扮増澶栧３锛氱粺涓€缁嗙嚎銆佺洿瑙掍笌鍗曚竴寮鸿皟鑹?   ============================================================ */
+
+.lab-stage {
+  margin-top: 0;
+  padding-top: 30px;
+}
+
+.lab-stage__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lab-stage__bar > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lab-stage__hint {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+
+.bubble-field {
+  border-radius: 2px;
+  border-color: var(--line);
+  background:
+    radial-gradient(58rem 38rem at 18% -4%, rgba(200, 242, 79, 0.028), transparent 64%),
+    linear-gradient(135deg, #0b0e0e 0%, #0e1211 48%, #0b0e0e 100%);
+}
+
+.lab-legend {
+  margin-top: 14px;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+}
+
+.lab-legend__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--accent);
+}
+
+.lab-legend__dot--game {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.lab-legend__dot--mystic {
+  border-radius: 0;
+}
+
+.lab-oracle {
+  margin-top: 22px;
+}
+
+.lab-oracle__btn {
+  border-radius: 2px;
+  background: rgba(236, 238, 233, 0.02);
+}
+
+.lab-games {
+  margin-top: 60px;
+}
+
+.lab-games__grid {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.game-card {
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-soft);
+  padding: 22px 22px 24px;
+}
+
+.game-card:hover {
+  transform: none;
+  background: var(--panel-2);
+  box-shadow: none;
+}
+
+.game-card__top {
+  margin-bottom: 22px;
+}
+
+.game-card__glyph {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.game-card__name {
+  font-size: 19px;
+}
+
+.game-card__cta {
+  text-transform: uppercase;
+}
+
+.game-dialog,
+.mystic-dialog {
+  border-radius: 2px;
+}
+
+.mystic-tab,
+.zodiac-chip,
+.almanac-day,
+.almanac-hour {
+  border-radius: 2px;
+}
+
+@media (max-width: 720px) {
+  .lab-stage__bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lab-stage__hint {
+    display: none;
+  }
+
+  .lab-games {
+    margin-top: 44px;
   }
 }

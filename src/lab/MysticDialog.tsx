@@ -153,7 +153,7 @@ export default function MysticDialog({ initial, onClose }: MysticDialogProps) {
       >
         <header className="mystic-dialog__head">
           <div>
-            <p className="eyebrow">
+            <p className="label">
               {MYSTICS[tab].latin} / 仅供娱乐
             </p>
             <h2 id="mystic-title">{MYSTICS[tab].name}</h2>

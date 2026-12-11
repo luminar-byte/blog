@@ -27,43 +27,45 @@ export default function Footer() {
     : (FOOTER_LINES[pathname] ?? FALLBACK_LINE)
 
   return (
-    <footer className="site-footer">
-      <div className="container footer-cta">
-        <div className="footer-cta__main">
-          <p className="eyebrow">
-            <span className="eyebrow__dot" />
-            STAY IN TOUCH
-          </p>
-          <h2>
-            {line.zh}
-            <br />
-            <span className="serif">{line.en}</span>
-          </h2>
+    <footer className="footer">
+      <div className="footer__inner">
+        <div className="footer__cta">
+          <div>
+            <p className="label">
+              <span className="label__dot" />
+              STAY IN TOUCH / END OF PAGE
+            </p>
+            <h2 className="footer__title">
+              {line.zh}
+              <br />
+              <em>{line.en}</em>
+            </h2>
+          </div>
+          <div className="footer__side">
+            <p>
+              如果这些文字让你停留了一会儿，
+              <br />
+              那它们就有了意义。
+            </p>
+            {site.email ? (
+              <a className="btn btn--small" href={`mailto:${site.email}`}>
+                写封邮件
+                <ArrowUpRight size={13} />
+              </a>
+            ) : (
+              <Link className="btn btn--small" to="/about">
+                更多关于我
+                <ArrowUpRight size={13} />
+              </Link>
+            )}
+          </div>
         </div>
-        <div className="footer-cta__side">
-          <p>
-            如果这些文字让你停留了一会儿，
-            <br />
-            那它们就有了意义。
-          </p>
-          {site.email ? (
-            <a className="text-link" href={`mailto:${site.email}`}>
-              写封邮件
-              <ArrowUpRight />
-            </a>
-          ) : (
-            <Link className="text-link" to="/about">
-              更多关于我
-              <ArrowUpRight />
-            </Link>
-          )}
-        </div>
-      </div>
 
-      <div className="container footer-meta">
-        <span>© {year} {site.name}</span>
-        <span className="footer-meta__note">用 React 与一点好奇心手工构建</span>
-        <span>{time || '--:--'} UTC+8</span>
+        <div className="footer__meta">
+          <span>© {year} {site.name}</span>
+          <span>REACT / TYPESCRIPT / HAND-BUILT</span>
+          <span>{time || '--:--'} UTC+8</span>
+        </div>
       </div>
     </footer>
   )
